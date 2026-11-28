@@ -77,3 +77,22 @@ Eso ejecuta:
 
 - Frontend: `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`
 - Backend: `uv sync --group dev`, `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest --cov=app --cov-fail-under=70`
+
+## Documentación
+
+Antes de un cambio grande, leer `docs/features/` y `docs/README.md`.
+
+Después de cualquier cambio, evaluar si el impacto exige documentación. Importa el contrato, los datos, la seguridad o la arquitectura, no la cantidad de líneas.
+
+Documentar features, refactors que cambian responsabilidades, arquitectura, esquema de datos, contratos de API, breaking changes, autenticación, lógica de negocio difícil de seguir, integraciones e infraestructura.
+
+Si hace falta:
+
+1. Leer y seguir `.agents/skills/technical-documentation/SKILL.md`.
+2. Crear o actualizar el manual en `docs/features/{feature}.md` (backend y frontend juntos). En este repo la ruta es `docs/features/`, no `docs/modules/`.
+3. Contrastar el texto con el código y actualizar `docs/README.md` si el índice cambia.
+4. Mencionar los docs en el resumen final.
+
+No abrir un documento nuevo por un typo, un cambio de estilo, un rename o un fix que no altera un contrato. Si ese cambio invalida un manual, actualizar el manual existente.
+
+Un cambio significativo no está cerrado si su manual falta o quedó desactualizado. Si no se puede documentar, decir por qué y qué queda pendiente.
