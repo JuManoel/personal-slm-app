@@ -8,7 +8,7 @@ El árbol actual es un esqueleto (FastAPI mínimo y scaffold de Vite). El códig
 
 Frontend y backend se organizan por feature. Cada feature es el bloque del diagrama: tiene un puerto (`interface`), un adaptador (`provider`) y mappers entre capas. El composition root (`DI`) vive **fuera** de la feature: construye el `provider` e inyecta el puerto hacia adentro.
 
-Las dependencias apuntan hacia el puerto. `routes` y `pages` no importan el `provider`.
+Las dependencias apuntan hacia el puerto. `routes` y `pages` no importan el `provider`. Esa dirección es obligatoria. Las capas y los mappers se crean cuando hay una frontera real; una pantalla sin esa frontera no necesita abstracciones vacías.
 
 Otras features siguen el mismo patrón que `users`, cada una en su carpeta.
 
@@ -64,6 +64,8 @@ Dependencias y ejecución solo con el gestor de cada lado. No usar pip, poetry, 
 | Frontend | `frontend/` | `pnpm add`, `pnpm install`, scripts de `package.json` |
 
 Levantar la app: `make up`, `make up front` o `make up back`. Node `>=22`.
+
+La skill de FastAPI (`.agents/skills/fastapi`) es un symlink al paquete dentro de `backend/.venv`. Después de clonar: `uv sync` en `backend/` y, desde la raíz, `uvx library-skills --check` (`--yes` si hay que reparar el enlace). No copiar esa skill fuera del venv.
 
 ## CI
 
