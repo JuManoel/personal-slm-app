@@ -19,4 +19,13 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // shadcn primitives export cva() variant helpers next to the component.
+    // Those calls are not constant literals, so the Vite Fast Refresh rule
+    // still flags them. The CLI regenerates these files with that export.
+    files: ['src/components/ui/**/*.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

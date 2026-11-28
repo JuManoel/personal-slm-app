@@ -1,10 +1,7 @@
 from pydantic import BaseModel
 
-from typing import Generic, TypeVar
 
-T = TypeVar('T')
-
-class Page(BaseModel, Generic[T]):
+class Page[T](BaseModel):
     page: int
     page_size: int
     total: int
