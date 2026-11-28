@@ -17,6 +17,8 @@ Idiomatic React 19 patterns for this repo: a Vite SPA. General React advice belo
 
 `frontend/src/app/` is not the Next.js App Router. Feature layout, who may import what, and where DI lives are in `AGENTS.md`.
 
+This skill is adapted from ECC for this repo. Before updating from upstream, review the diff and preserve the Vite SPA and architecture guidance; do not overwrite local adaptations blindly.
+
 ## When to Activate
 
 - Writing or modifying React function components, custom hooks, or component trees
@@ -64,7 +66,7 @@ React has no inheritance model for components. Compose with `children`, render p
 - Cleanup every subscription, interval, listener
 - Functional updater (`setX(prev => prev + 1)`) when new state depends on old
 - Default position: do not memoize — add `useMemo`/`useCallback` only when a profiler or a dependency chain proves it matters
-- Extract a custom hook only when the same hook sequence appears in 2+ components
+- Extract a custom hook when it clarifies a responsibility or feature interface, even for one consumer, or when logic is reused; avoid abstraction without a benefit
 
 ## State Location Decision Tree
 
@@ -107,10 +109,11 @@ Do not add Server Components, Server Actions, `"use client"`, `"use server"`, or
 
 ## Forms
 
-Submit from the client. Call the feature hook or service from the submit handler. Validate before that call.
+Submit from the client. Call an operation exposed by the feature hook (or passed down from it) from the submit handler; components do not call services directly. Validate before that call.
 
 ```tsx
 export function UserForm({ onSave }: { onSave: (input: UserInput) => Promise<void> }) {
+  const nameId = useId();
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -125,6 +128,8 @@ export function UserForm({ onSave }: { onSave: (input: UserInput) => Promise<voi
     try {
       await onSave(parsed.data);
       setError(null);
+    } catch {
+      setError("Could not save. Please try again.");
     } finally {
       setPending(false);
     }
@@ -132,7 +137,8 @@ export function UserForm({ onSave }: { onSave: (input: UserInput) => Promise<voi
 
   return (
     <form onSubmit={onSubmit}>
-      <input name="name" required />
+      <label htmlFor={nameId}>Name (required)</label>
+      <input id={nameId} name="name" autoComplete="name" required />
       <button type="submit" disabled={pending}>Save</button>
       {error && <p role="alert">{error}</p>}
     </form>
@@ -151,7 +157,7 @@ For multi-step forms, dynamic field arrays, or cross-field validation: use a lib
 | Data for a screen | Feature hook calls the service. The service depends on the port. |
 | Shared client cache, only if a library is added later | TanStack Query or SWR, still behind the hook |
 | Real-time subscriptions | Server-Sent Events or WebSockets, behind the hook |
-| One-off fire-and-forget | `fetch()` in an event handler inside the hook or service, not in the page |
+| One-off API operation | Feature hook -> service -> port -> provider; the provider uses the shared HTTP client. Handle failures even if the UI does not wait for the result. |
 
 Avoid `useEffect` + `fetch` in a page or component for application data — race conditions, no cache, no retry. The page receives data from the hook.
 
@@ -220,7 +226,7 @@ Wrap a component in `React.memo` only when:
 ### Lists
 
 - Provide stable `key` props (database id, not array index)
-- Virtualize long lists with `@tanstack/react-virtual` or `react-window` once visible item count exceeds ~50 with non-trivial rows
+- Consider virtualization for long lists when measurements show rendering or scrolling is costly; add a library such as `@tanstack/react-virtual` or `react-window` only if needed
 
 ## Accessibility-First Composition
 
@@ -256,12 +262,14 @@ function useDebounce<T>(value: T, delay = 300): T {
 }
 
 function SearchBox() {
+  const searchId = useId();
   const [query, setQuery] = useState("");
   const debounced = useDebounce(query, 300);
   const { data } = useSearch(debounced);
   return (
     <>
-      <input value={query} onChange={(e) => setQuery(e.target.value)} />
+      <label htmlFor={searchId}>Search</label>
+      <input id={searchId} type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
       <Results items={data ?? []} />
     </>
   );
@@ -271,32 +279,46 @@ function SearchBox() {
 ### Optimistic UI with React 19 `useOptimistic`
 
 ```tsx
-import { useOptimistic } from "react";
+import { startTransition, useId, useOptimistic, useState } from "react";
 
 export function MessageList({ messages, onSend }: { messages: Message[]; onSend: (text: string) => Promise<void> }) {
+  const messageId = useId();
+  const [error, setError] = useState<string | null>(null);
   const [optimistic, addOptimistic] = useOptimistic(
     messages,
     (state, newMessage: Message) => [...state, newMessage],
   );
 
-  async function send(event: React.FormEvent<HTMLFormElement>) {
+  function send(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const text = String(new FormData(event.currentTarget).get("text"));
-    addOptimistic({ id: "pending", text, sender: "me" });
-    await onSend(text);
+    const text = String(new FormData(event.currentTarget).get("text") ?? "").trim();
+    if (!text) return;
+    setError(null);
+    startTransition(async () => {
+      addOptimistic({ id: crypto.randomUUID(), text, sender: "me" });
+      try {
+        await onSend(text);
+      } catch {
+        setError("Could not send. Please try again.");
+      }
+    });
   }
 
   return (
     <>
       <ul>{optimistic.map((m) => <li key={m.id}>{m.text}</li>)}</ul>
       <form onSubmit={send}>
-        <input name="text" />
+        <label htmlFor={messageId}>Message (required)</label>
+        <input id={messageId} name="text" required />
         <button type="submit">Send</button>
       </form>
+      {error && <p role="alert">{error}</p>}
     </>
   );
 }
 ```
+
+`onSend` is supplied by the feature hook and must update the authoritative `messages` state before its promise resolves. On failure the optimistic entry is rolled back and the input remains available for retry.
 
 ### Splitting context to avoid render cascades
 
