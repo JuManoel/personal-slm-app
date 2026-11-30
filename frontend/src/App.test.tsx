@@ -1,12 +1,23 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
-import App from './App.tsx'
+import { render, screen } from "@testing-library/react"
+import { beforeEach, describe, expect, it, vi } from "vitest"
+import App from "./App.tsx"
+import { useSessionStore } from "@/store/session"
 
-describe('App', () => {
-  it('renders the get started heading', () => {
+describe("App", () => {
+  beforeEach(() => {
+    useSessionStore.setState({ username: null })
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json({ code: "unauthenticated" }, { status: 401 }),
+      ),
+    )
+  })
+
+  it("shows the access screen", () => {
     render(<App />)
     expect(
-      screen.getByRole('heading', { name: /get started/i }),
+      screen.getByRole("button", { name: "¿Aún no tienes cuenta? Créala." }),
     ).toBeInTheDocument()
   })
 })

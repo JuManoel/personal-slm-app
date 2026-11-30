@@ -29,3 +29,13 @@ htmlcov/
 # Build caches (package-level ignores also apply)
 **/.turbo/
 **/.cache/
+
+# Language toolchains
+node_modules/
+dist/
+build/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/

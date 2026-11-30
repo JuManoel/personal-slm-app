@@ -28,10 +28,10 @@ description: "Task list for account signup and sign-in"
 
 **Purpose**: Dependencias y el entrypoint asíncrono que el resto de la API va a seguir
 
-- [ ] T001 Añadir `argon2-cffi`, `hvac` y `azure-storage-blob` con `uv add` en `backend/pyproject.toml`
-- [ ] T002 Añadir `pytest-asyncio` al grupo dev y `asyncio_mode = "auto"` en `backend/pyproject.toml`
-- [ ] T003 [P] Añadir los componentes shadcn card, field, input y label en `frontend/src/components/ui/` (button ya está en `frontend/src/components/ui/button.tsx`)
-- [ ] T004 [P] Declarar `async def` en `GET /` y `GET /health` de `backend/main.py`
+- [X] T001 Añadir `argon2-cffi`, `hvac` y `azure-storage-blob` con `uv add` en `backend/pyproject.toml`
+- [X] T002 Añadir `pytest-asyncio` al grupo dev y `asyncio_mode = "auto"` en `backend/pyproject.toml`
+- [X] T003 [P] Añadir los componentes shadcn card, field, input y label en `frontend/src/components/ui/` (button ya está en `frontend/src/components/ui/button.tsx`)
+- [X] T004 [P] Declarar `async def` en `GET /` y `GET /health` de `backend/main.py`
 
 ---
 
@@ -41,11 +41,11 @@ description: "Task list for account signup and sign-in"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T005 Crear `docker/mongo/init-app-user.js` con el usuario `slm_app` y `readWrite` solo sobre la base `slm`, montarlo en `compose.yaml`, y apuntar `MONGO_URI` del backend a `slm_app` en `compose.yaml` y `.env.example`. El healthcheck de Mongo sigue con el usuario root. Añadir `SCOPE_PEPPER` y separar el token de bootstrap de Vault del token de runtime en esos dos archivos
-- [ ] T006 [P] Proxy de `/api/` hacia el backend en `frontend/nginx.conf` y en `frontend/vite.config.ts`, sin reescribir el path
-- [ ] T007 [P] Crear `frontend/src/http/httpClient.ts` para JSON same-origin bajo `/api` con `credentials: "include"`. Las firmas públicas no usan `any` ni `unknown`
-- [ ] T008 Crear `backend/app/di.py` con el lifespan de `AsyncMongoClient` (`from pymongo import AsyncMongoClient`) listo para inyectar los puertos de users
-- [ ] T009 [P] Crear `frontend/src/store/session.ts` (solo el username de la sesión) y el cableado vacío de `frontend/src/di/users.ts`
+- [X] T005 Crear `docker/mongo/init-app-user.js` con el usuario `slm_app` y `readWrite` solo sobre la base `slm`, montarlo en `compose.yaml`, y apuntar `MONGO_URI` del backend a `slm_app` en `compose.yaml` y `.env.example`. El healthcheck de Mongo sigue con el usuario root. Añadir `SCOPE_PEPPER` y separar el token de bootstrap de Vault del token de runtime en esos dos archivos
+- [X] T006 [P] Proxy de `/api/` hacia el backend en `frontend/nginx.conf` y en `frontend/vite.config.ts`, sin reescribir el path
+- [X] T007 [P] Crear `frontend/src/http/httpClient.ts` para JSON same-origin bajo `/api` con `credentials: "include"`. Las firmas públicas no usan `any` ni `unknown`
+- [X] T008 Crear `backend/app/di.py` con el lifespan de `AsyncMongoClient` (`from pymongo import AsyncMongoClient`) listo para inyectar los puertos de users
+- [X] T009 [P] Crear `frontend/src/store/session.ts` (solo el username de la sesión) y el cableado vacío de `frontend/src/di/users.ts`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -61,26 +61,26 @@ description: "Task list for account signup and sign-in"
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Escribir tests que fallen en `backend/tests/users/test_account_service.py` para el alta. Cubren `data-model.md` `Cuenta.username`, `Cuenta.username_key`, `Cuenta.password_hash`, `Cuenta.birth_date`, `Sesión.id` y `Sesión.account_id`. El hash guardado no es la contraseña escrita. El choque de `username_key` no deja una segunda cuenta
-- [ ] T011 [P] [US1] Escribir un test que falle en `frontend/src/app/users/pages/AccessPage.test.tsx` para la invitación «¿Aún no tienes cuenta? Créala.» y el cambio al formulario de alta descrito en `contracts/access-ui.md`
+- [X] T010 [P] [US1] Escribir tests que fallen en `backend/tests/users/test_account_service.py` para el alta. Cubren `data-model.md` `Cuenta.username`, `Cuenta.username_key`, `Cuenta.password_hash`, `Cuenta.birth_date`, `Sesión.id` y `Sesión.account_id`. El hash guardado no es la contraseña escrita. El choque de `username_key` no deja una segunda cuenta
+- [X] T011 [P] [US1] Escribir un test que falle en `frontend/src/app/users/pages/AccessPage.test.tsx` para la invitación «¿Aún no tienes cuenta? Créala.» y el cambio al formulario de alta descrito en `contracts/access-ui.md`
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Crear los models de cuenta y sesión en `backend/app/users/models.py` para `data-model.md` `Cuenta.id`, `Cuenta.username`, `Cuenta.username_key`, `Cuenta.password_hash`, `Cuenta.birth_date`, `Sesión.id`, `Sesión.account_id` y `Sesión.created_at`
-- [ ] T013 [P] [US1] Crear los schemas de `POST /api/accounts` en `backend/app/users/schemas.py` según `contracts/http-api.md`
-- [ ] T014 [P] [US1] Crear los DTOs de alta en `backend/app/users/dtos.py`
-- [ ] T015 [US1] Crear mappers síncronos en `backend/app/users/mappers.py` entre schemas, DTOs y models. Sin reglas de negocio
-- [ ] T016 [US1] Declarar los puertos `async def` de repositorio, hasher y sesiones en `backend/app/users/interface.py`
-- [ ] T017 [US1] Implementar el alta en `backend/app/users/services.py`. Ahí viven el nombre canónico, las reglas de contraseña y la fecha. Persiste `data-model.md` `Cuenta.username`, `Cuenta.username_key`, `Cuenta.password_hash` y `Cuenta.birth_date`, y abre `Sesión.id` ligada a `Sesión.account_id`. Un `username_key` repetido responde `username_taken`
-- [ ] T018 [US1] Implementar el provider async en `backend/app/users/provider.py` con `AsyncMongoClient`, el índice `accounts_username_key_unique` sobre `data-model.md` `Cuenta.username_key`, y Argon2id dentro de `asyncio.to_thread`. No guarda la contraseña en claro
-- [ ] T019 [US1] Inyectar el provider de users desde `backend/app/di.py`
-- [ ] T020 [US1] Publicar `POST /api/accounts` en `backend/app/users/routes.py` e incluir el router en `backend/main.py`. `201` con `Set-Cookie`, `409` y `422` según `contracts/http-api.md`. La ruta es `async def`
-- [ ] T021 [P] [US1] Crear `frontend/src/app/users/models.ts`, `dtos.ts`, `endpoints.ts`, `interface.ts` y `mappers.ts` para el alta. Sin `any` ni `unknown`
-- [ ] T022 [P] [US1] Sustituir el acento violeta del scaffold por los tokens de `research.md` en `frontend/src/index.css`. `#89A1D1` solo rellena superficie. Borde y foco usan `#3648BF`
-- [ ] T023 [US1] Implementar `frontend/src/app/users/services/accessService.ts` y `frontend/src/app/users/provider.ts`. Solo el provider importa `frontend/src/http/httpClient.ts` y `endpoints.ts`
-- [ ] T024 [US1] Implementar `frontend/src/app/users/hooks/useAccess.ts` y escribir el username en `frontend/src/store/session.ts`
-- [ ] T025 [US1] Componer el alta en `frontend/src/app/users/components/AccessForms.tsx` y `frontend/src/app/users/pages/AccessPage.tsx` según `contracts/access-ui.md`, cableados desde `frontend/src/di/users.ts`
-- [ ] T026 [US1] Montar `AccessPage` en `frontend/src/App.tsx` y quitar el markup del scaffold de `frontend/src/App.tsx` y `frontend/src/App.css`
+- [X] T012 [P] [US1] Crear los models de cuenta y sesión en `backend/app/users/models.py` para `data-model.md` `Cuenta.id`, `Cuenta.username`, `Cuenta.username_key`, `Cuenta.password_hash`, `Cuenta.birth_date`, `Sesión.id`, `Sesión.account_id` y `Sesión.created_at`
+- [X] T013 [P] [US1] Crear los schemas de `POST /api/accounts` en `backend/app/users/schemas.py` según `contracts/http-api.md`
+- [X] T014 [P] [US1] Crear los DTOs de alta en `backend/app/users/dtos.py`
+- [X] T015 [US1] Crear mappers síncronos en `backend/app/users/mappers.py` entre schemas, DTOs y models. Sin reglas de negocio
+- [X] T016 [US1] Declarar los puertos `async def` de repositorio, hasher y sesiones en `backend/app/users/interface.py`
+- [X] T017 [US1] Implementar el alta en `backend/app/users/services.py`. Ahí viven el nombre canónico, las reglas de contraseña y la fecha. Persiste `data-model.md` `Cuenta.username`, `Cuenta.username_key`, `Cuenta.password_hash` y `Cuenta.birth_date`, y abre `Sesión.id` ligada a `Sesión.account_id`. Un `username_key` repetido responde `username_taken`
+- [X] T018 [US1] Implementar el provider async en `backend/app/users/provider.py` con `AsyncMongoClient`, el índice `accounts_username_key_unique` sobre `data-model.md` `Cuenta.username_key`, y Argon2id dentro de `asyncio.to_thread`. No guarda la contraseña en claro
+- [X] T019 [US1] Inyectar el provider de users desde `backend/app/di.py`
+- [X] T020 [US1] Publicar `POST /api/accounts` en `backend/app/users/routes.py` e incluir el router en `backend/main.py`. `201` con `Set-Cookie`, `409` y `422` según `contracts/http-api.md`. La ruta es `async def`
+- [X] T021 [P] [US1] Crear `frontend/src/app/users/models.ts`, `dtos.ts`, `endpoints.ts`, `interface.ts` y `mappers.ts` para el alta. Sin `any` ni `unknown`
+- [X] T022 [P] [US1] Sustituir el acento violeta del scaffold por los tokens de `research.md` en `frontend/src/index.css`. `#89A1D1` solo rellena superficie. Borde y foco usan `#3648BF`
+- [X] T023 [US1] Implementar `frontend/src/app/users/services/accessService.ts` y `frontend/src/app/users/provider.ts`. Solo el provider importa `frontend/src/http/httpClient.ts` y `endpoints.ts`
+- [X] T024 [US1] Implementar `frontend/src/app/users/hooks/useAccess.ts` y escribir el username en `frontend/src/store/session.ts`
+- [X] T025 [US1] Componer el alta en `frontend/src/app/users/components/AccessForms.tsx` y `frontend/src/app/users/pages/AccessPage.tsx` según `contracts/access-ui.md`, cableados desde `frontend/src/di/users.ts`
+- [X] T026 [US1] Montar `AccessPage` en `frontend/src/App.tsx` y quitar el markup del scaffold de `frontend/src/App.tsx` y `frontend/src/App.css`
 
 **Checkpoint**: El alta se prueba sola. La persona entra como la cuenta recién creada
 
@@ -94,14 +94,14 @@ description: "Task list for account signup and sign-in"
 
 ### Tests for User Story 2
 
-- [ ] T027 [US2] Añadir tests que fallen en `backend/tests/users/test_account_service.py` para el acceso. `ana` entra en la cuenta `Ana`. El cuerpo de `invalid_credentials` es el mismo si falta la cuenta o si falla la contraseña. Cada acceso crea un `data-model.md` `Sesión.id` nuevo
+- [X] T027 [US2] Añadir tests que fallen en `backend/tests/users/test_account_service.py` para el acceso. `ana` entra en la cuenta `Ana`. El cuerpo de `invalid_credentials` es el mismo si falta la cuenta o si falla la contraseña. Cada acceso crea un `data-model.md` `Sesión.id` nuevo
 
 ### Implementation for User Story 2
 
-- [ ] T028 [US2] Añadir el acceso en `backend/app/users/services.py` y la operación que falta en `backend/app/users/interface.py`. Compara contra `data-model.md` `Cuenta.password_hash` y devuelve `Cuenta.username` guardado
-- [ ] T029 [US2] Implementar la búsqueda por `data-model.md` `Cuenta.username_key` y la verificación Argon2 en `backend/app/users/provider.py`. Si la cuenta no existe, igual se verifica un hash de relleno
-- [ ] T030 [US2] Publicar `POST /api/sessions` en `backend/app/users/routes.py` y su schema en `backend/app/users/schemas.py`, según `contracts/http-api.md`. La ruta es `async def`
-- [ ] T031 [US2] Conectar el formulario de entrada en `frontend/src/app/users/hooks/useAccess.ts`, `frontend/src/app/users/services/accessService.ts` y `frontend/src/app/users/components/AccessForms.tsx`. El aviso único es «El nombre o la contraseña no son correctos.»
+- [X] T028 [US2] Añadir el acceso en `backend/app/users/services.py` y la operación que falta en `backend/app/users/interface.py`. Compara contra `data-model.md` `Cuenta.password_hash` y devuelve `Cuenta.username` guardado
+- [X] T029 [US2] Implementar la búsqueda por `data-model.md` `Cuenta.username_key` y la verificación Argon2 en `backend/app/users/provider.py`. Si la cuenta no existe, igual se verifica un hash de relleno
+- [X] T030 [US2] Publicar `POST /api/sessions` en `backend/app/users/routes.py` y su schema en `backend/app/users/schemas.py`, según `contracts/http-api.md`. La ruta es `async def`
+- [X] T031 [US2] Conectar el formulario de entrada en `frontend/src/app/users/hooks/useAccess.ts`, `frontend/src/app/users/services/accessService.ts` y `frontend/src/app/users/components/AccessForms.tsx`. El aviso único es «El nombre o la contraseña no son correctos.»
 
 **Checkpoint**: Alta y acceso funcionan por separado. El día de nacimiento no se pide para entrar
 
@@ -115,13 +115,13 @@ description: "Task list for account signup and sign-in"
 
 ### Tests for User Story 3
 
-- [ ] T032 [US3] Añadir tests que fallen en `backend/tests/users/test_account_service.py` para la sesión actual y el cierre. Borrar `data-model.md` `Sesión.id` deja el siguiente current en `unauthenticated`. La respuesta solo lleva `Cuenta.username`
+- [X] T032 [US3] Añadir tests que fallen en `backend/tests/users/test_account_service.py` para la sesión actual y el cierre. Borrar `data-model.md` `Sesión.id` deja el siguiente current en `unauthenticated`. La respuesta solo lleva `Cuenta.username`
 
 ### Implementation for User Story 3
 
-- [ ] T033 [US3] Implementar current y logout en `backend/app/users/services.py`. Leen `data-model.md` `Sesión.id` y `Sesión.account_id`. No devuelven `Cuenta.password_hash` ni `Cuenta.birth_date`
-- [ ] T034 [US3] Publicar `GET /api/sessions/current` y `DELETE /api/sessions/current` en `backend/app/users/routes.py` según `contracts/http-api.md`. Ambas rutas son `async def`. El `DELETE` limpia la cookie
-- [ ] T035 [US3] Mostrar el username y «Cerrar sesión» en `frontend/src/app/users/pages/AccessPage.tsx`, llamados desde `frontend/src/app/users/hooks/useAccess.ts`. Sin listado, sin roles y sin el día de nacimiento
+- [X] T033 [US3] Implementar current y logout en `backend/app/users/services.py`. Leen `data-model.md` `Sesión.id` y `Sesión.account_id`. No devuelven `Cuenta.password_hash` ni `Cuenta.birth_date`
+- [X] T034 [US3] Publicar `GET /api/sessions/current` y `DELETE /api/sessions/current` en `backend/app/users/routes.py` según `contracts/http-api.md`. Ambas rutas son `async def`. El `DELETE` limpia la cookie
+- [X] T035 [US3] Mostrar el username y «Cerrar sesión» en `frontend/src/app/users/pages/AccessPage.tsx`, llamados desde `frontend/src/app/users/hooks/useAccess.ts`. Sin listado, sin roles y sin el día de nacimiento
 
 **Checkpoint**: Las tres historias de acceso quedan cerradas. Cada una se prueba sin las otras
 
@@ -135,14 +135,14 @@ description: "Task list for account signup and sign-in"
 
 ### Tests for User Story 4
 
-- [ ] T036 [US4] Añadir tests que fallen en `backend/tests/users/test_account_service.py` para la reserva. Citan `data-model.md` `Espacio de secretos.Path`, `Espacio de secretos.HMAC`, `Espacio de secretos.Marcador`, `Carpeta de archivos.Blob marcador`, `Carpeta de archivos.Cuerpo` y `Carpeta de archivos.Nombre`. Un fallo de reserva no impide devolver la cuenta
+- [X] T036 [US4] Añadir tests que fallen en `backend/tests/users/test_account_service.py` para la reserva. Citan `data-model.md` `Espacio de secretos.Path`, `Espacio de secretos.HMAC`, `Espacio de secretos.Marcador`, `Carpeta de archivos.Blob marcador`, `Carpeta de archivos.Cuerpo` y `Carpeta de archivos.Nombre`. Un fallo de reserva no impide devolver la cuenta
 
 ### Implementation for User Story 4
 
-- [ ] T037 [US4] Añadir el puerto async de reserva en `backend/app/users/interface.py`
-- [ ] T038 [US4] Implementar Vault y Blob en `backend/app/users/provider.py`. El path sale de `data-model.md` `Espacio de secretos.HMAC` sobre `Cuenta.username_key` con `SCOPE_PEPPER`. El marcador es `Espacio de secretos.Marcador` y no contiene `Cuenta.username`. El blob es `Carpeta de archivos.Blob marcador` con `Carpeta de archivos.Cuerpo` vacío y `Carpeta de archivos.Nombre`. `hvac` va en `asyncio.to_thread`. Blob usa `azure.storage.blob.aio`. La escritura repetida es idempotente. El error se traga
-- [ ] T039 [US4] Llamar a la reserva al final del alta en `backend/app/users/services.py` sin convertir su fallo en un alta fallida
-- [ ] T040 [US4] Crear en el arranque de `backend/app/di.py` el token de runtime de Vault limitado al prefijo `accounts/`, y no usar el token root en las peticiones
+- [X] T037 [US4] Añadir el puerto async de reserva en `backend/app/users/interface.py`
+- [X] T038 [US4] Implementar Vault y Blob en `backend/app/users/provider.py`. El path sale de `data-model.md` `Espacio de secretos.HMAC` sobre `Cuenta.username_key` con `SCOPE_PEPPER`. El marcador es `Espacio de secretos.Marcador` y no contiene `Cuenta.username`. El blob es `Carpeta de archivos.Blob marcador` con `Carpeta de archivos.Cuerpo` vacío y `Carpeta de archivos.Nombre`. `hvac` va en `asyncio.to_thread`. Blob usa `azure.storage.blob.aio`. La escritura repetida es idempotente. El error se traga
+- [X] T039 [US4] Llamar a la reserva al final del alta en `backend/app/users/services.py` sin convertir su fallo en un alta fallida
+- [X] T040 [US4] Crear en el arranque de `backend/app/di.py` el token de runtime de Vault limitado al prefijo `accounts/`, y no usar el token root en las peticiones
 
 **Checkpoint**: La reserva es de prioridad baja. El alta de la historia 1 sigue verde si Vault o Blob no están
 
@@ -152,9 +152,9 @@ description: "Task list for account signup and sign-in"
 
 **Purpose**: Cierre del contrato y de las compuertas
 
-- [ ] T041 [P] Documentar el contrato de cuentas en `docs/features/users.md` y enlazarlo desde `docs/README.md`
+- [X] T041 [P] Documentar el contrato de cuentas en `docs/features/users.md` y enlazarlo desde `docs/README.md`
 - [ ] T042 Recorrer `quickstart.md` con `make up` y dejar el stack sano
-- [ ] T043 Pasar `make ci` con los tests de comportamiento de `backend/tests/users/test_account_service.py` y `frontend/src/app/users/pages/AccessPage.test.tsx`
+- [X] T043 Pasar `make ci` con los tests de comportamiento de `backend/tests/users/test_account_service.py` y `frontend/src/app/users/pages/AccessPage.test.tsx`
 
 ---
 

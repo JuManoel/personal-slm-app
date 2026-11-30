@@ -9,6 +9,7 @@
 **/.pytest_cache
 **/.ruff_cache
 **/.coverage
+**/*.log
 **/*.md
 Makefile
 compose.yaml
