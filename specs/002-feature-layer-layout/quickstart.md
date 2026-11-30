@@ -46,14 +46,14 @@ Tiene que terminar en verde. Cubre lint, tipos, tests y build del frontend, y ru
 make up front
 ```
 
-Abrir la pantalla de acceso:
+Abrir la pantalla de acceso y contrastar con `contracts/access-appearance.md`:
 
-- El campo detrás de la tarjeta es `#2453FF`.
-- La tarjeta es `#F7F9FF`.
-- El título y el botón primario son `#111827`. El rótulo del botón se lee en claro.
-- Bordes y la acción secundaria usan `#AAB8FF`.
-- Etiquetas y descripciones, sobre la tarjeta, son `#5A6DFF`.
+- El lienzo y la tarjeta son `#F7F9FF`. La tarjeta tiene marco `#2453FF`.
+- El título, las etiquetas y las descripciones son `#111827`.
+- «Entrar» y «Crear cuenta» son `#2453FF` con rótulo `#F7F9FF`.
+- «¿Aún no tienes cuenta? Créala.» es `#5A6DFF`, sin relleno. Al pulsarla se ve el alta, y «Ya tengo cuenta» vuelve a la entrada con el mismo azul de texto.
+- El botón de mostrar contraseña no es un cuadrado azul.
 - Textos y orden coinciden con el contrato de `specs/001-user-signup-login/contracts/access-ui.md`.
-- Forzar esquema oscuro del navegador no devuelve la paleta gris anterior.
+- Forzar esquema oscuro del navegador no cambia estos colores.
 
 Crear una cuenta, entrar, ver la sesión y salir sigue dando el mismo resultado que antes del traslado.

@@ -57,14 +57,14 @@ Reglas: ruta antes que consulta cuando existan; el argumento ausente no se decla
 
 ## Rol de color
 
-Cinco tokens. No son entidades guardadas. Sustituyen la paleta anterior de la pantalla de acceso.
+Cinco tokens. No son entidades guardadas. El nombre del token no es el fondo de la página: el uso sale de la vista previa, como fija `research.md` decisión 9.
 
-| Rol | Hex | Se lee sobre |
-| --- | --- | --- |
-| background | `#2453FF` | — (es el campo) |
-| surface | `#F7F9FF` | background |
-| accent | `#111827` | surface |
-| support | `#AAB8FF` | surface |
-| text | `#5A6DFF` | surface |
+| Rol | Hex | Se lee sobre | En la pantalla de acceso |
+| --- | --- | --- | --- |
+| background | `#2453FF` | surface, como relleno de botón y marco | Botón primario y marco de la tarjeta |
+| surface | `#F7F9FF` | — (es el lienzo) | Página y tarjeta |
+| accent | `#111827` | surface | Título, etiquetas, descripciones y texto de campo |
+| support | `#AAB8FF` | surface | Borde de campo. No es el lienzo ni el texto |
+| text | `#5A6DFF` | surface | Solo la acción que cambia entre entrada y alta |
 
-El texto del rol `text` no se coloca sobre `background`. El color de error ya existente no entra en estos cinco y no se reemplaza.
+`accent` no se coloca como relleno del botón primario. `text` no se usa como color de etiquetas ni de descripciones. `background` no es el lienzo. El color de error ya existente no entra en estos cinco y no se reemplaza.

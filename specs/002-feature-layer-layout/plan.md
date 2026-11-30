@@ -8,7 +8,7 @@
 
 La feature de cuentas deja de ser un cajón de archivos. Cada caja del slice que ya usa pasa a una carpeta, y el único servicio vive en su propio módulo, en backend y en frontend. Las direcciones salen de la feature y quedan en un catálogo compartido, navegable por feature, recurso y acción.
 
-En este paso técnico se fija también la paleta que la spec había dejado fuera: background `#2453FF`, surface `#F7F9FF`, accent `#111827`, support `#AAB8FF`, text `#5A6DFF`. El ejemplo es la plantilla [modern-16](https://colorslabs.com/website-templates/modern-16/): un campo de color y un panel claro encima. Textos, orden y resultados de acceso no cambian.
+La paleta sigue siendo la de [modern-16](https://colorslabs.com/website-templates/modern-16/): background `#2453FF`, surface `#F7F9FF`, accent `#111827`, support `#AAB8FF`, text `#5A6DFF`. La revisión de este plan corrige solo cómo se usan. El export de ColorsLabs no dice dónde va cada color: son nombres en `tailwind.config.js` y variables CSS. La vista previa (`assets/16-wqqg5qix.png`, la misma imagen compartida) es una landing clara, no un campo azul. `#2453FF` es el azul de marca: botones llenos, marco y franja. La página y las tarjetas son `#F7F9FF`. Los títulos y el texto que se lee son `#111827`. `#5A6DFF` queda para la acción de texto. `#AAB8FF` no pinta el lienzo. Textos, orden y resultados de acceso no cambian. No se copia la landing.
 
 La rama de git de trabajo es `feat/impruve/architecture-css`. Este comando no la crea ni la cambia. `002-feature-layer-layout` es el nombre de la especificación.
 
@@ -28,7 +28,7 @@ La rama de git de trabajo es `feat/impruve/architecture-css`. Este comando no la
 
 **Performance Goals**: El traslado no añade trabajo por petición. La pantalla de acceso sigue mostrándose en una sola vista, sin una carga nueva.
 
-**Constraints**: Un servicio por módulo. Sin carpetas vacías. Sin `any`. El catálogo no llama a la red y solo lo importa el provider. La paleta nueva no se pinta azul sobre azul. El color de error se conserva. Sin tema oscuro alterno y sin layout de portfolio.
+**Constraints**: Un servicio por módulo. Sin carpetas vacías. Sin `any`. El catálogo no llama a la red y solo lo importa el provider. El lienzo de acceso es claro. El azul `#2453FF` es el botón primario y el marco de la tarjeta, no el fondo de la página. El texto que se lee es `#111827`. El color de error se conserva. Sin tema oscuro alterno, sin `tailwind.config.js` y sin copiar la landing.
 
 **Scale/Scope**: Una feature, `users`, en los dos lados. Ocho archivos de backend que pasan a carpetas. En frontend, cinco capas que hoy son un archivo, dos ayudas del formulario y el catálogo. Más `AGENTS.md` y los tokens de `frontend/src/index.css`.
 
@@ -49,7 +49,7 @@ La rama de git de trabajo es `feat/impruve/architecture-css`. Este comando no la
 
 ### Revisión después del diseño
 
-Los contratos de carpetas, de catálogo y de color no añaden una capa, un puerto vacío ni un import prohibido. La excepción de la tabla no existe. La congelación de color de FR-013 queda levantada solo para estos cinco roles, como registra `research.md`.
+Los contratos de carpetas, de catálogo y de color no añaden una capa, un puerto vacío ni un import prohibido. La excepción de la tabla no existe. La congelación de color de FR-013 queda levantada solo para estos cinco roles. La revisión de color sustituye el mapeo de la decisión 6 por el de la decisión 9 en `research.md`. El alcance de esa revisión es `frontend/src/index.css` y las dos clases de color en `frontend/src/app/users/components/AccessForms.tsx`. No se vuelve a mover código.
 
 ## Project Structure
 

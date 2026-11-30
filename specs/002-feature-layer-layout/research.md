@@ -44,11 +44,13 @@ Solo el provider importa el catálogo y `httpClient`. El catálogo no llama a la
 
 La spec (FR-013 y SC-004) pedía conservar el aspecto. Quien la pidió dejó los estilos para el paso técnico siguiente y, en este comando, fijó la paleta y el ejemplo [modern-16](https://colorslabs.com/website-templates/modern-16/). Esa entrada de planificación levanta solo la congelación de color.
 
-**Rationale**: La página del ejemplo no entrega CSS ni una guía de roles. El contenido visible es el título de una plantilla de fotografía y la etiqueta «5 colors SaaS». El uso de los cinco colores se decide por ese tipo de plantilla (un campo de color a página completa y un panel claro encima) y por contraste, no copiando una hoja de estilos que no está publicada.
+**Rationale**: En la primera lectura la página solo mostró el título. Esa lectura quedó superada por la decisión 9.
 
 **Alternatives considered**: Mantener FR-013 al pie de la letra y dejar la paleta fuera. Se rechaza: el usuario la definió en este paso, que es el que había reservado. Redibujar la pantalla como un portfolio de fotografía. Se rechaza: la spec conserva textos, orden y una sola tarjeta de acceso.
 
 ## 6. Qué pinta cada color
+
+Superada por la decisión 9. Se deja aquí porque fue lo que se implementó, y es lo que hay que corregir.
 
 **Decision**:
 
@@ -83,3 +85,31 @@ No hay tema oscuro alterno. El bloque que hoy responde a `prefers-color-scheme: 
 **Rationale**: La constitución admite un test que protege una regla de negocio o una traducción no trivial. Afirmar que una función devuelve `"/api/accounts"` no es esa prueba. Los recorridos de acceso ya están cubiertos.
 
 **Alternatives considered**: Un test del catálogo por cada URL. Se rechaza por el principio III.
+
+## 9. Corregir el uso de la paleta, sin tocar el layout
+
+**Decision**: Los cinco hex no cambian. Cambia el lugar. El export de ColorsLabs (Tailwind, CSS, SCSS) solo declara los nombres `background`, `surface`, `accent`, `support` y `text`. No hay reglas de componente. La vista previa completa es la imagen `https://colorslabs.com/assets/16-wqqg5qix.png`. «Live Preview» y «Full Preview» abren esa imagen, no una página con CSS propio. El título dice plantilla de fotografía. La imagen es una landing clara (marca Finova).
+
+En esa imagen:
+
+- `#2453FF` llena botones primarios, el marco del panel, los círculos de icono, la tarjeta destacada y la franja final. No es el lienzo.
+- `#F7F9FF` es el lienzo y el interior de las tarjetas.
+- `#111827` es el título, la navegación, los precios y el texto que se lee.
+- `#AAB8FF` aparece en el punteado y en las ondas decorativas. No es el color de leer ni el fondo de la página.
+- `#5A6DFF` no es el cuerpo. El cuerpo es oscuro. Ese azul queda para una acción de texto, del tipo de un enlace.
+
+En la pantalla de acceso, que sigue siendo una sola tarjeta:
+
+- El lienzo y la tarjeta usan `#F7F9FF`. La tarjeta se separa con un marco `#2453FF` y la sombra que ya existe.
+- Título, etiquetas, descripciones y texto de los campos usan `#111827`.
+- «Entrar» y «Crear cuenta» usan fondo `#2453FF` y rótulo `#F7F9FF`.
+- «¿Aún no tienes cuenta? Créala.» y «Ya tengo cuenta» usan `#5A6DFF`, sin relleno.
+- El botón de mostrar contraseña vuelve al variante outline, sin la clase que lo forzaba a la superficie para tapar el lienzo azul.
+- El anillo de foco es `#2453FF`. El borde del campo puede ser `#AAB8FF`.
+- No se añade navegación, precios, teléfonos, franja, punteado ni ondas.
+- No se crea `tailwind.config.js`. El proyecto declara el color en `frontend/src/index.css` (Tailwind 4).
+- El rojo de error y la ausencia de tema oscuro se mantienen.
+
+**Rationale**: El mapeo anterior tomó el nombre `background` como fondo de la página y `accent` como botón. En la imagen esos papeles están al revés. Copiar la landing entera saldría de la pantalla de acceso.
+
+**Alternatives considered**: Dejar el lienzo azul porque el token se llama background. Se rechaza: la imagen no lo usa así. Inventar un gris para el texto secundario. Se rechaza: la paleta no trae gris, y el texto legible de la imagen es `#111827`. Añadir la decoración de puntos y ondas. Se rechaza: no hay otra superficie que decorar y la spec conserva una sola tarjeta.
