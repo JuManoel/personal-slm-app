@@ -1,17 +1,11 @@
 <!--
 Sync Impact Report
-- Version change: plantilla sin ratificar → 1.0.0
-- Modified principles:
-  - principle slot 1 → I. Arquitectura por features e inversión de dependencias
-  - principle slot 2 → II. Tipos explícitos
-  - principle slot 3 → III. Tests de valor
-  - principle slot 4 → IV. SOLID con eje en S, O, I y D
-  - principle slot 5 → V. Privilegios mínimos por scope
+- Version change: 1.0.0 → 1.1.0
+- Modified principles: ninguno
+- Added principles:
+  - VI. Backend asíncrono
 - Added sections: ninguna
 - Removed sections: ninguna
-- Renamed sections:
-  - section slot 2 → Stack tecnológico
-  - section slot 3 → Compuertas de calidad
 - Follow-up TODOs: ninguno
 -->
 
@@ -116,6 +110,26 @@ solo a su propio scope.
 Rationale: root y cuentas compartidas convierten un fallo o una fuga en acceso
 a todos los usuarios. El scope es el límite que hay que poder comprobar.
 
+### VI. Backend asíncrono
+
+El backend MUST ser asíncrono. El camino de una petición, de `routes` al
+cliente que usa el `provider`, MUST declararse y ejecutarse con `async`.
+
+- Las operaciones de `routes`, `services`, `interface` y `provider` MUST
+  declararse `async def`.
+- Un `provider` MUST importar el cliente asíncrono del servicio al que habla
+  (MongoDB, Vault, Blob Storage, HTTP u otro). Si el SDK ofrece variante
+  síncrona y asíncrona, MUST usarse la asíncrona.
+- Esas operaciones MUST esperar al cliente con `await`. MUST NOT invocarse I/O
+  bloqueante en el event loop.
+- Si un SDK solo publica cliente síncrono, la llamada bloqueante MUST salir
+  del event loop y la operación del `provider` MUST seguir siendo `async def`.
+- Un mapper o una función pura, sin espera, MUST permanecer síncrona.
+
+Rationale: FastAPI corre sobre un event loop. Un cliente síncrono lo bloquea
+y serializa el resto de peticiones. La firma `async` y el cliente asíncrono
+dejan ese contrato visible desde el puerto hasta el adaptador.
+
 ## Stack tecnológico
 
 - Backend: Python `>= 3.13` y FastAPI. Dependencias y ejecución solo con `uv`
@@ -161,4 +175,4 @@ constitución y con la página **Arquitecture**.
 - Complejidad extra MUST justificarse contra estos principios. Si no cabe en
   el slice, no entra.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 1.1.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-30
