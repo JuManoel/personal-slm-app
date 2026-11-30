@@ -1,13 +1,19 @@
 from fastapi import FastAPI
 
-app = FastAPI(title="backend")
+from app.di import lifespan
+from app.users.routes import handle_rejected, router
+from app.users.services import AccountRejected
 
-
-@app.get("/health")
-def health() -> dict[str, str]:
-    return {"status": "ok"}
+app = FastAPI(title="backend", lifespan=lifespan)
+app.include_router(router)
+app.add_exception_handler(AccountRejected, handle_rejected)
 
 
 @app.get("/")
-def root() -> dict[str, str]:
+async def root() -> dict[str, str]:
     return {"message": "Hello from backend!"}
+
+
+@app.get("/health")
+async def health() -> dict[str, str]:
+    return {"status": "ok"}

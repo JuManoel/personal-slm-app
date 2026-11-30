@@ -9,6 +9,7 @@ services:
       - "127.0.0.1:27017:27017"
     volumes:
       - mongo-data:/data/db
+      - ./docker/mongo/init-app-user.js:/docker-entrypoint-initdb.d/init-app-user.js:ro
     healthcheck:
       test:
         [
@@ -71,9 +72,12 @@ services:
     build:
       context: ./backend
     environment:
-      MONGO_URI: mongodb://${MONGO_INITDB_ROOT_USERNAME:-slm}:${MONGO_INITDB_ROOT_PASSWORD:-slm}@mongo:27017/${MONGO_INITDB_DATABASE:-slm}?authSource=admin
+      MONGO_URI: mongodb://slm_app:slm_app@mongo:27017/${MONGO_INITDB_DATABASE:-slm}?authSource=${MONGO_INITDB_DATABASE:-slm}
+      MONGO_DATABASE: ${MONGO_INITDB_DATABASE:-slm}
       VAULT_ADDR: http://vault:8200
-      VAULT_TOKEN: ${VAULT_DEV_ROOT_TOKEN:-dev-only-token}
+      VAULT_BOOTSTRAP_TOKEN: ${VAULT_DEV_ROOT_TOKEN:-dev-only-token}
+      SCOPE_PEPPER: ${SCOPE_PEPPER:-local-scope-pepper}
+      COOKIE_SECURE: "false"
       AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://blob:10000/devstoreaccount1;}
     ports:
       - "8000:8000"

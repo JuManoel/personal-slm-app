@@ -1,6 +1,10 @@
 # Documentación
 
-Índice de la documentación técnica del repo. Los manuales de features todavía no existen: cada feature futura tiene un solo archivo en `docs/features/{feature}.md`, compartido por `backend/app/{feature}/` y `frontend/src/app/{feature}/`. El procedimiento está en `.agents/skills/technical-documentation/SKILL.md`.
+Índice de la documentación técnica del repo. Cada feature tiene un solo archivo en `docs/features/{feature}.md`, compartido por `backend/app/{feature}/` y `frontend/src/app/{feature}/`. El procedimiento está en `.agents/skills/technical-documentation/SKILL.md`.
+
+## Features
+
+- [Cuentas](features/users.md): alta, acceso, sesión y reserva del espacio privado.
 
 ## Diagramas
 
