@@ -210,5 +210,9 @@ code {
   input:user-invalid {
     border-color: var(--destructive);
   }
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
   html {
     @apply font-sans;}}
