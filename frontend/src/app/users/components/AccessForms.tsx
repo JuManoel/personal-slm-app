@@ -56,7 +56,7 @@ export function AccessForms({
         <Button
           type="button"
           variant="ghost"
-          className="min-h-12 w-full"
+          className="min-h-12 w-full text-[color:var(--text)] hover:text-[color:var(--text)]"
           onClick={() => setMode("register")}
         >
           ¿Aún no tienes cuenta? Créala.
@@ -77,7 +77,7 @@ export function AccessForms({
       <Button
         type="button"
         variant="ghost"
-        className="min-h-12 w-full"
+        className="min-h-12 w-full text-[color:var(--text)] hover:text-[color:var(--text)]"
         onClick={() => setMode("login")}
       >
         Ya tengo cuenta
@@ -274,7 +274,7 @@ function PasswordField({
         <Button
           type="button"
           variant="outline"
-          className="min-h-12 min-w-12 bg-card text-card-foreground"
+          className="min-h-12 min-w-12"
           aria-pressed={visible}
           aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"}
           onClick={() => setVisible((current) => !current)}

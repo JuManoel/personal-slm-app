@@ -27,7 +27,7 @@ description: "Task list for the access palette correction"
 
 **Purpose**: Cerrar el alcance. No hay dependencia nueva ni archivo de configuración de Tailwind.
 
-- [ ] T001 No añadir paquetes en `frontend/package.json` ni en `backend/pyproject.toml`, y no crear `frontend/tailwind.config.js`. El color se declara en `frontend/src/index.css`
+- [X] T001 No añadir paquetes en `frontend/package.json` ni en `backend/pyproject.toml`, y no crear `frontend/tailwind.config.js`. El color se declara en `frontend/src/index.css`
 
 ---
 
@@ -37,7 +37,7 @@ description: "Task list for the access palette correction"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T002 Dejar `--destructive` como está en `frontend/src/index.css`. No es uno de los cinco roles de `data-model.md` `Rol de color`. No mover archivos bajo `backend/app/users/` ni bajo `frontend/src/app/users/` salvo la clase que nombra T004
+- [X] T002 Dejar `--destructive` como está en `frontend/src/index.css`. No es uno de los cinco roles de `data-model.md` `Rol de color`. No mover archivos bajo `backend/app/users/` ni bajo `frontend/src/app/users/` salvo la clase que nombra T004
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -51,8 +51,8 @@ description: "Task list for the access palette correction"
 
 ### Implementation for User Story 1
 
-- [ ] T003 [US1] Reasignar los tokens de `frontend/src/index.css` según `data-model.md` `Rol de color.surface` (lienzo y tarjeta), `Rol de color.background` (relleno del botón primario, marco de `[data-slot=card]` y anillo de foco; no es el lienzo), `Rol de color.accent` (título, etiquetas, descripciones y texto de campo; no es el relleno del botón) y `Rol de color.support` (borde de campo; no es el lienzo ni el texto). No restaurar `prefers-color-scheme` ni `.dark`. Depende de T002
-- [ ] T004 [US1] En `frontend/src/app/users/components/AccessForms.tsx`, quitar `bg-card text-card-foreground` del botón de mostrar u ocultar contraseña. Pintar «¿Aún no tienes cuenta? Créala.» y «Ya tengo cuenta» con `data-model.md` `Rol de color.text`, sin relleno de `Rol de color.background`. Depende de T003
+- [X] T003 [US1] Reasignar los tokens de `frontend/src/index.css` según `data-model.md` `Rol de color.surface` (lienzo y tarjeta), `Rol de color.background` (relleno del botón primario, marco de `[data-slot=card]` y anillo de foco; no es el lienzo), `Rol de color.accent` (título, etiquetas, descripciones y texto de campo; no es el relleno del botón) y `Rol de color.support` (borde de campo; no es el lienzo ni el texto). No restaurar `prefers-color-scheme` ni `.dark`. Depende de T002
+- [X] T004 [US1] En `frontend/src/app/users/components/AccessForms.tsx`, quitar `bg-card text-card-foreground` del botón de mostrar u ocultar contraseña. Pintar «¿Aún no tienes cuenta? Créala.» y «Ya tengo cuenta» con `data-model.md` `Rol de color.text`, sin relleno de `Rol de color.background`. Depende de T003
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -66,7 +66,7 @@ description: "Task list for the access palette correction"
 
 ### Implementation for User Story 2
 
-- [ ] T005 [P] [US2] No editar `frontend/src/http/endpoints.ts`. Las tres hojas de `data-model.md` `Entrada del catálogo.Camino` y `Entrada del catálogo.Devuelve` se quedan
+- [X] T005 [P] [US2] No editar `frontend/src/http/endpoints.ts`. Las tres hojas de `data-model.md` `Entrada del catálogo.Camino` y `Entrada del catálogo.Devuelve` se quedan
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -80,7 +80,7 @@ description: "Task list for the access palette correction"
 
 ### Implementation for User Story 3
 
-- [ ] T006 [P] [US3] No editar `AGENTS.md`
+- [X] T006 [P] [US3] No editar `AGENTS.md`
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -90,7 +90,7 @@ description: "Task list for the access palette correction"
 
 **Purpose**: Comprobar la pantalla contra el contrato nuevo
 
-- [ ] T007 Recorrer la sección 4 de `specs/002-feature-layer-layout/quickstart.md` y `contracts/access-appearance.md`. Depende de T004
+- [X] T007 Recorrer la sección 4 de `specs/002-feature-layer-layout/quickstart.md` y `contracts/access-appearance.md`. Depende de T004
 
 ---
 
