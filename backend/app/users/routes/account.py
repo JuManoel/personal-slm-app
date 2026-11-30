@@ -3,9 +3,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 
-from app.users.mappers import to_login_account, to_register_account
-from app.users.schemas import AccountResponse, ErrorBody, LoginRequest, RegisterRequest
-from app.users.services import AccountRejected, AccountService
+from app.users.mappers.account import to_login_account, to_register_account
+from app.users.schemas.account import (
+    AccountResponse,
+    ErrorBody,
+    LoginRequest,
+    RegisterRequest,
+)
+from app.users.services.account import AccountRejected, AccountService
 
 SESSION_COOKIE = "slm_session"
 

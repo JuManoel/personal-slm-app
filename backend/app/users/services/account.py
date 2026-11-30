@@ -2,20 +2,20 @@ import unicodedata
 from datetime import UTC, date, datetime, timedelta
 from uuid import uuid4
 
-from app.users.dtos import (
+from app.users.dtos.account import (
     CurrentAccount,
     LoginAccount,
     RegisterAccount,
     SignedInAccount,
 )
-from app.users.interface import (
+from app.users.interface.account import (
     AccountRepository,
     PasswordHasher,
     ScopeProvisioner,
     SessionStore,
     UsernameTaken,
 )
-from app.users.models import Account, Session
+from app.users.models.account import Account, Session
 
 FailureFields = dict[str, list[str]]
 

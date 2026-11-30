@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
-import type { LoginInput, RegisterInput } from "@/app/users/dtos"
-import { AccessRejected } from "@/app/users/interface"
+import type { LoginInput, RegisterInput } from "@/app/users/dtos/access"
+import { AccessRejected } from "@/app/users/interface/access"
 import { accessService } from "@/di/users"
 import { useSessionStore } from "@/store/session"
 

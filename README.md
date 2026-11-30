@@ -54,7 +54,7 @@ Construye frontend y backend y arranca también MongoDB, Vault y Blob Storage.
 Para parar, sin borrar datos:
 
 ```bash
-docker compose down
+make down
 ```
 
 `docker compose down -v` borra los volúmenes de MongoDB y del blob.

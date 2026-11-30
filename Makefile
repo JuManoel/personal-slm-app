@@ -1,7 +1,7 @@
-.PHONY: ci up docker front back compose '*' help
+.PHONY: ci up down docker front back compose '*' help
 
 # Optional: SOURCE=front|back|*  (default *)
-# Also supports: make ci front | make up back | make docker compose
+# Also supports: make ci front | make up back | make docker compose | make down
 SOURCE ?= *
 GOAL := $(firstword $(MAKECMDGOALS))
 ARG := $(word 2,$(MAKECMDGOALS))
@@ -39,6 +39,7 @@ help:
 	@echo "Targets:"
 	@echo "  make ci [front|back|*]          Run local CI checks"
 	@echo "  make up [front|back|*]          docker compose up --build"
+	@echo "  make down                       docker compose down"
 	@echo "  make docker front|back|compose  Build image(s)"
 	@echo "  Also: make ci SOURCE=back"
 
@@ -81,6 +82,9 @@ else ifeq ($(SOURCE),back)
 else
 	docker compose up --build
 endif
+
+down:
+	docker compose down
 
 docker:
 ifeq ($(SOURCE),front)

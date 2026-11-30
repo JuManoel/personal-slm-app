@@ -1,14 +1,14 @@
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react"
 import { Eye, EyeOff } from "lucide-react"
-import type { LoginInput, RegisterInput } from "@/app/users/dtos"
+import type { LoginInput, RegisterInput } from "@/app/users/dtos/access"
 import {
   birthDateIssues,
   latestBirthDate,
   passwordIssues,
   usernameIssues,
-} from "@/app/users/credentials"
-import type { AccessRejected } from "@/app/users/interface"
-import { invalidCredentialsMessage, messageFor } from "@/app/users/messages"
+} from "@/app/users/components/credentials"
+import type { AccessRejected } from "@/app/users/interface/access"
+import { invalidCredentialsMessage, messageFor } from "@/app/users/components/messages"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -56,7 +56,7 @@ export function AccessForms({
         <Button
           type="button"
           variant="ghost"
-          className="min-h-12 w-full"
+          className="min-h-12 w-full text-[color:var(--text)] hover:text-[color:var(--text)]"
           onClick={() => setMode("register")}
         >
           ¿Aún no tienes cuenta? Créala.
@@ -77,7 +77,7 @@ export function AccessForms({
       <Button
         type="button"
         variant="ghost"
-        className="min-h-12 w-full"
+        className="min-h-12 w-full text-[color:var(--text)] hover:text-[color:var(--text)]"
         onClick={() => setMode("login")}
       >
         Ya tengo cuenta

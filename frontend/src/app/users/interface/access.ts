@@ -1,4 +1,4 @@
-import type { LoginInput, RegisterInput } from "@/app/users/dtos"
+import type { LoginInput, RegisterInput } from "@/app/users/dtos/access"
 
 export class AccessRejected extends Error {
   readonly code: string
