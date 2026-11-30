@@ -1,11 +1,7 @@
-import {
-  accountsPath,
-  currentSessionPath,
-  sessionsPath,
-} from "@/app/users/endpoints"
-import { AccessRejected, type AccessPort } from "@/app/users/interface"
-import { toLoginBody, toRegisterBody } from "@/app/users/mappers"
-import type { LoginInput, RegisterInput } from "@/app/users/dtos"
+import { endpoints } from "@/http/endpoints"
+import { AccessRejected, type AccessPort } from "@/app/users/interface/access"
+import { toLoginBody, toRegisterBody } from "@/app/users/mappers/access"
+import type { LoginInput, RegisterInput } from "@/app/users/dtos/access"
 import {
   deleteJson,
   getJson,
@@ -16,26 +12,26 @@ import {
 
 export const httpAccess: AccessPort = {
   register(input: RegisterInput): Promise<string> {
-    return postJson(accountsPath, toRegisterBody(input)).then((result) => {
+    return postJson(endpoints.users.accounts.create(), toRegisterBody(input)).then((result) => {
       if (result.status === 201) return readUsername(result.body)
       throw rejected(result)
     })
   },
   login(input: LoginInput): Promise<string> {
-    return postJson(sessionsPath, toLoginBody(input)).then((result) => {
+    return postJson(endpoints.users.sessions.create(), toLoginBody(input)).then((result) => {
       if (result.status === 200) return readUsername(result.body)
       throw rejected(result)
     })
   },
   current(): Promise<string | null> {
-    return getJson(currentSessionPath).then((result) => {
+    return getJson(endpoints.users.sessions.current()).then((result) => {
       if (result.status === 200) return readUsername(result.body)
       if (result.status === 401) return null
       throw rejected(result)
     })
   },
   logout(): Promise<void> {
-    return deleteJson(currentSessionPath).then((result) => {
+    return deleteJson(endpoints.users.sessions.current()).then((result) => {
       if (result.status === 204) return
       throw rejected(result)
     })

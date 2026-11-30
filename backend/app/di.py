@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from fastapi import FastAPI
 from pymongo import AsyncMongoClient
 
-from app.users.provider import (
+from app.users.provider.account import (
     Argon2Hasher,
     HvacBlobWriter,
     MongoAccountRepository,
@@ -14,7 +14,7 @@ from app.users.provider import (
     ScopeProvisioner,
     bootstrap_vault_token,
 )
-from app.users.services import AccountService
+from app.users.services.account import AccountService
 
 
 @dataclass

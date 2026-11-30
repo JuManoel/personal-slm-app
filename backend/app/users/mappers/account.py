@@ -1,5 +1,5 @@
-from app.users.dtos import LoginAccount, RegisterAccount
-from app.users.schemas import LoginRequest, RegisterRequest
+from app.users.dtos.account import LoginAccount, RegisterAccount
+from app.users.schemas.account import LoginRequest, RegisterRequest
 
 
 def to_register_account(body: RegisterRequest) -> RegisterAccount:

@@ -1,6 +1,6 @@
 from typing import Protocol
 
-from app.users.models import Account, Session
+from app.users.models.account import Account, Session
 
 
 class UsernameTaken(Exception):

@@ -1,5 +1,5 @@
-import type { AccessPort } from "@/app/users/interface"
-import type { LoginInput, RegisterInput } from "@/app/users/dtos"
+import type { AccessPort } from "@/app/users/interface/access"
+import type { LoginInput, RegisterInput } from "@/app/users/dtos/access"
 
 export function createAccessService(port: AccessPort) {
   return {

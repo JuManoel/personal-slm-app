@@ -1,14 +1,14 @@
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react"
 import { Eye, EyeOff } from "lucide-react"
-import type { LoginInput, RegisterInput } from "@/app/users/dtos"
+import type { LoginInput, RegisterInput } from "@/app/users/dtos/access"
 import {
   birthDateIssues,
   latestBirthDate,
   passwordIssues,
   usernameIssues,
-} from "@/app/users/credentials"
-import type { AccessRejected } from "@/app/users/interface"
-import { invalidCredentialsMessage, messageFor } from "@/app/users/messages"
+} from "@/app/users/components/credentials"
+import type { AccessRejected } from "@/app/users/interface/access"
+import { invalidCredentialsMessage, messageFor } from "@/app/users/components/messages"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -274,7 +274,7 @@ function PasswordField({
         <Button
           type="button"
           variant="outline"
-          className="min-h-12 min-w-12"
+          className="min-h-12 min-w-12 bg-card text-card-foreground"
           aria-pressed={visible}
           aria-label={visible ? "Ocultar contraseña" : "Mostrar contraseña"}
           onClick={() => setVisible((current) => !current)}

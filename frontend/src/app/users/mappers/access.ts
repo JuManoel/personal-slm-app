@@ -1,4 +1,4 @@
-import type { LoginInput, RegisterInput } from "@/app/users/dtos"
+import type { LoginInput, RegisterInput } from "@/app/users/dtos/access"
 
 export function toRegisterBody(input: RegisterInput): { [key: string]: string } {
   return {

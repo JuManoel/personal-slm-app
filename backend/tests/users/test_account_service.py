@@ -5,17 +5,17 @@ import pytest
 from fastapi.testclient import TestClient
 from pymongo.errors import DuplicateKeyError
 
-from app.users.dtos import LoginAccount, RegisterAccount
-from app.users.interface import UsernameTaken
-from app.users.models import Account, Session
-from app.users.provider import (
+from app.users.dtos.account import LoginAccount, RegisterAccount
+from app.users.interface.account import UsernameTaken
+from app.users.models.account import Account, Session
+from app.users.provider.account import (
     MongoAccountRepository,
     MongoSessionStore,
     ScopeProvisioner,
     scope_id,
 )
-from app.users.routes import create_app
-from app.users.services import AccountRejected, AccountService
+from app.users.routes.account import create_app
+from app.users.services.account import AccountRejected, AccountService
 
 TODAY = date(2026, 11, 30)
 VALID = RegisterAccount(

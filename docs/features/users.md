@@ -16,9 +16,9 @@ El navegador habla solo con el origen de la SPA. Nginx, y el proxy de Vite en de
 
 ## Archivos clave
 
-- `backend/app/users/services.py`: reglas de nombre, contraseña y fecha; alta, acceso, sesión actual y cierre.
-- `backend/app/users/provider.py`: Mongo, Argon2id, HMAC del espacio y marcadores de Vault y Blob.
-- `backend/app/users/routes.py`: `POST /api/accounts`, `POST /api/sessions`, `GET` y `DELETE /api/sessions/current`.
+- `backend/app/users/services/account.py`: reglas de nombre, contraseña y fecha; alta, acceso, sesión actual y cierre.
+- `backend/app/users/provider/account.py`: Mongo, Argon2id, HMAC del espacio y marcadores de Vault y Blob.
+- `backend/app/users/routes/account.py`: `POST /api/accounts`, `POST /api/sessions`, `GET` y `DELETE /api/sessions/current`.
 - `frontend/src/app/users/pages/AccessPage.tsx`: pantalla de acceso y sesión iniciada.
 - `frontend/src/di/users.ts`: une el proveedor HTTP con el hook.
 

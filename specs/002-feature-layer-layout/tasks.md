@@ -28,7 +28,7 @@ description: "Task list for feature layout and access palette"
 
 **Purpose**: Cerrar el alcance antes de mover archivos. No hay proyecto nuevo ni dependencias nuevas.
 
-- [ ] T001 No añadir paquetes en `backend/pyproject.toml` ni en `frontend/package.json`. El traslado y la paleta usan el stack que ya está
+- [X] T001 No añadir paquetes en `backend/pyproject.toml` ni en `frontend/package.json`. El traslado y la paleta usan el stack que ya está
 
 ---
 
@@ -38,8 +38,8 @@ description: "Task list for feature layout and access palette"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T002 Dejar `frontend/src/http/httpClient.ts` en su sitio y sin cambiar `postJson`, `getJson` ni `deleteJson`. El catálogo de US2 se coloca al lado, no dentro del cliente
-- [ ] T003 Mantener el cableado solo en `backend/app/di.py` y `frontend/src/di/users.ts`. No mover DI dentro de `backend/app/users/` ni de `frontend/src/app/users/`
+- [X] T002 Dejar `frontend/src/http/httpClient.ts` en su sitio y sin cambiar `postJson`, `getJson` ni `deleteJson`. El catálogo de US2 se coloca al lado, no dentro del cliente
+- [X] T003 Mantener el cableado solo en `backend/app/di.py` y `frontend/src/di/users.ts`. No mover DI dentro de `backend/app/users/` ni de `frontend/src/app/users/`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -53,25 +53,25 @@ description: "Task list for feature layout and access palette"
 
 ### Implementation for User Story 1
 
-- [ ] T004 [P] [US1] Mover `backend/app/users/models.py` a `backend/app/users/models/account.py` y crear `backend/app/users/models/__init__.py` vacío, sin reexportar. Destino de `data-model.md` `Responsabilidad.models` (backend), `Feature.Nombre`, `Feature.Lados` y `Feature.Servicios` (cuenta), `Servicio.Módulo` (`account`)
-- [ ] T005 [P] [US1] Mover `backend/app/users/dtos.py` a `backend/app/users/dtos/account.py` con `backend/app/users/dtos/__init__.py` vacío, sin reexportar. Destino de `data-model.md` `Responsabilidad.dtos` (backend)
-- [ ] T006 [P] [US1] Mover `backend/app/users/schemas.py` a `backend/app/users/schemas/account.py` con `backend/app/users/schemas/__init__.py` vacío, sin reexportar. Destino de `data-model.md` `Responsabilidad.schemas` (backend)
-- [ ] T007 [P] [US1] Mover `frontend/src/app/users/dtos.ts` a `frontend/src/app/users/dtos/access.ts`. Destino de `data-model.md` `Responsabilidad.dtos` (frontend), `Feature.Lados` y `Feature.Servicios` (acceso), `Servicio.Módulo` (`access`)
-- [ ] T008 [P] [US1] Mover `frontend/src/app/users/models.ts` a `frontend/src/app/users/models/access.ts`. Destino de `data-model.md` `Responsabilidad.models` (frontend)
-- [ ] T009 [P] [US1] Mover `frontend/src/app/users/credentials.ts` a `frontend/src/app/users/components/credentials.ts`. No es caja del slice; `data-model.md` `Responsabilidad.components` lo deja en esa carpeta
-- [ ] T010 [P] [US1] Mover `frontend/src/app/users/messages.ts` a `frontend/src/app/users/components/messages.ts`. No es caja del slice; `data-model.md` `Responsabilidad.components` lo deja en esa carpeta
-- [ ] T011 [US1] Mover `backend/app/users/interface.py` a `backend/app/users/interface/account.py` con `__init__.py` vacío, sin reexportar, e importar modelos desde `app.users.models.account`. Depende de T004. Destino de `data-model.md` `Responsabilidad.interface` (backend)
-- [ ] T012 [US1] Mover `backend/app/users/mappers.py` a `backend/app/users/mappers/account.py` con `__init__.py` vacío, sin reexportar, e importar desde `app.users.dtos.account` y `app.users.schemas.account`. Depende de T005 y T006. Destino de `data-model.md` `Responsabilidad.mappers` (backend)
-- [ ] T013 [US1] Mover `frontend/src/app/users/interface.ts` a `frontend/src/app/users/interface/access.ts` e importar los DTO desde `@/app/users/dtos/access`. Depende de T007. Destino de `data-model.md` `Responsabilidad.interface` (frontend)
-- [ ] T014 [US1] Mover `frontend/src/app/users/mappers.ts` a `frontend/src/app/users/mappers/access.ts` e importar los DTO desde `@/app/users/dtos/access`. Depende de T007. Destino de `data-model.md` `Responsabilidad.mappers` (frontend)
-- [ ] T015 [US1] Mover `backend/app/users/services.py` a `backend/app/users/services/account.py` con `__init__.py` vacío, sin reexportar. Corregir imports a `app.users.dtos.account`, `app.users.interface.account` y `app.users.models.account`. Depende de T004, T005 y T011. Destino de `data-model.md` `Responsabilidad.services` (backend) y de la columna `Servicio` `Qué contiene al moverlo` (`AccountService` y el rechazo)
-- [ ] T016 [US1] Mover `backend/app/users/provider.py` a `backend/app/users/provider/account.py` con `__init__.py` vacío, sin reexportar. Los adaptadores de la misma cuenta viajan en ese único módulo. Corregir imports a `app.users.interface.account` y `app.users.models.account`. Depende de T004 y T011. Destino de `data-model.md` `Responsabilidad.provider` (backend) y de la columna `Servicio` `Qué contiene al moverlo`
-- [ ] T017 [US1] Mover `backend/app/users/routes.py` a `backend/app/users/routes/account.py` con `__init__.py` vacío, sin reexportar. Corregir imports a `app.users.mappers.account`, `app.users.schemas.account` y `app.users.services.account`. Depende de T006, T012 y T015. Destino de `data-model.md` `Responsabilidad.routes` (backend)
-- [ ] T018 [US1] Actualizar imports en `backend/app/di.py`, `backend/main.py` y `backend/tests/users/test_account_service.py` hacia `app.users.provider.account`, `app.users.services.account`, `app.users.routes.account`, `app.users.dtos.account`, `app.users.interface.account` y `app.users.models.account`. Depende de T015, T016 y T017. No añadir casos de test
-- [ ] T019 [US1] Corregir imports en `frontend/src/app/users/services/accessService.ts` hacia `@/app/users/interface/access` y `@/app/users/dtos/access`. El archivo no se mueve. Depende de T007 y T013. Destino de `data-model.md` `Responsabilidad.services` (frontend) y `Servicio.Módulo` (`access`, `createAccessService`)
-- [ ] T020 [US1] Mover `frontend/src/app/users/provider.ts` a `frontend/src/app/users/provider/access.ts`. Corregir imports de interface, mappers y DTO. Seguir importando las direcciones desde `frontend/src/app/users/endpoints.ts` hasta US2. Depende de T007, T013 y T014. Destino de `data-model.md` `Responsabilidad.provider` (frontend) y de la columna `Servicio` `Qué contiene al moverlo` (provider HTTP de acceso)
-- [ ] T021 [US1] Corregir imports en `frontend/src/app/users/components/AccessForms.tsx`, `frontend/src/app/users/hooks/useAccess.ts` y `frontend/src/di/users.ts`. No mover `frontend/src/app/users/pages/AccessPage.tsx`, `frontend/src/app/users/pages/AccessPage.test.tsx` ni `frontend/src/app/users/hooks/useAccess.ts`. Depende de T009, T010, T013 y T020. Cajas ya existentes de `data-model.md`: `Responsabilidad.pages`, `Responsabilidad.components` y `Responsabilidad.hooks`
-- [ ] T022 [US1] No crear las cajas que `data-model.md` `Responsabilidad` marca vacías: sin `pages/`, `components/` ni `hooks/` en `backend/app/users/`, y sin `routes/` ni `schemas/` en `frontend/src/app/users/`. Citar `Responsabilidad.pages`, `Responsabilidad.components` y `Responsabilidad.hooks` (backend) y `Responsabilidad.routes` y `Responsabilidad.schemas` (frontend)
+- [X] T004 [P] [US1] Mover `backend/app/users/models.py` a `backend/app/users/models/account.py` y crear `backend/app/users/models/__init__.py` vacío, sin reexportar. Destino de `data-model.md` `Responsabilidad.models` (backend), `Feature.Nombre`, `Feature.Lados` y `Feature.Servicios` (cuenta), `Servicio.Módulo` (`account`)
+- [X] T005 [P] [US1] Mover `backend/app/users/dtos.py` a `backend/app/users/dtos/account.py` con `backend/app/users/dtos/__init__.py` vacío, sin reexportar. Destino de `data-model.md` `Responsabilidad.dtos` (backend)
+- [X] T006 [P] [US1] Mover `backend/app/users/schemas.py` a `backend/app/users/schemas/account.py` con `backend/app/users/schemas/__init__.py` vacío, sin reexportar. Destino de `data-model.md` `Responsabilidad.schemas` (backend)
+- [X] T007 [P] [US1] Mover `frontend/src/app/users/dtos.ts` a `frontend/src/app/users/dtos/access.ts`. Destino de `data-model.md` `Responsabilidad.dtos` (frontend), `Feature.Lados` y `Feature.Servicios` (acceso), `Servicio.Módulo` (`access`)
+- [X] T008 [P] [US1] Mover `frontend/src/app/users/models.ts` a `frontend/src/app/users/models/access.ts`. Destino de `data-model.md` `Responsabilidad.models` (frontend)
+- [X] T009 [P] [US1] Mover `frontend/src/app/users/credentials.ts` a `frontend/src/app/users/components/credentials.ts`. No es caja del slice; `data-model.md` `Responsabilidad.components` lo deja en esa carpeta
+- [X] T010 [P] [US1] Mover `frontend/src/app/users/messages.ts` a `frontend/src/app/users/components/messages.ts`. No es caja del slice; `data-model.md` `Responsabilidad.components` lo deja en esa carpeta
+- [X] T011 [US1] Mover `backend/app/users/interface.py` a `backend/app/users/interface/account.py` con `__init__.py` vacío, sin reexportar, e importar modelos desde `app.users.models.account`. Depende de T004. Destino de `data-model.md` `Responsabilidad.interface` (backend)
+- [X] T012 [US1] Mover `backend/app/users/mappers.py` a `backend/app/users/mappers/account.py` con `__init__.py` vacío, sin reexportar, e importar desde `app.users.dtos.account` y `app.users.schemas.account`. Depende de T005 y T006. Destino de `data-model.md` `Responsabilidad.mappers` (backend)
+- [X] T013 [US1] Mover `frontend/src/app/users/interface.ts` a `frontend/src/app/users/interface/access.ts` e importar los DTO desde `@/app/users/dtos/access`. Depende de T007. Destino de `data-model.md` `Responsabilidad.interface` (frontend)
+- [X] T014 [US1] Mover `frontend/src/app/users/mappers.ts` a `frontend/src/app/users/mappers/access.ts` e importar los DTO desde `@/app/users/dtos/access`. Depende de T007. Destino de `data-model.md` `Responsabilidad.mappers` (frontend)
+- [X] T015 [US1] Mover `backend/app/users/services.py` a `backend/app/users/services/account.py` con `__init__.py` vacío, sin reexportar. Corregir imports a `app.users.dtos.account`, `app.users.interface.account` y `app.users.models.account`. Depende de T004, T005 y T011. Destino de `data-model.md` `Responsabilidad.services` (backend) y de la columna `Servicio` `Qué contiene al moverlo` (`AccountService` y el rechazo)
+- [X] T016 [US1] Mover `backend/app/users/provider.py` a `backend/app/users/provider/account.py` con `__init__.py` vacío, sin reexportar. Los adaptadores de la misma cuenta viajan en ese único módulo. Corregir imports a `app.users.interface.account` y `app.users.models.account`. Depende de T004 y T011. Destino de `data-model.md` `Responsabilidad.provider` (backend) y de la columna `Servicio` `Qué contiene al moverlo`
+- [X] T017 [US1] Mover `backend/app/users/routes.py` a `backend/app/users/routes/account.py` con `__init__.py` vacío, sin reexportar. Corregir imports a `app.users.mappers.account`, `app.users.schemas.account` y `app.users.services.account`. Depende de T006, T012 y T015. Destino de `data-model.md` `Responsabilidad.routes` (backend)
+- [X] T018 [US1] Actualizar imports en `backend/app/di.py`, `backend/main.py` y `backend/tests/users/test_account_service.py` hacia `app.users.provider.account`, `app.users.services.account`, `app.users.routes.account`, `app.users.dtos.account`, `app.users.interface.account` y `app.users.models.account`. Depende de T015, T016 y T017. No añadir casos de test
+- [X] T019 [US1] Corregir imports en `frontend/src/app/users/services/accessService.ts` hacia `@/app/users/interface/access` y `@/app/users/dtos/access`. El archivo no se mueve. Depende de T007 y T013. Destino de `data-model.md` `Responsabilidad.services` (frontend) y `Servicio.Módulo` (`access`, `createAccessService`)
+- [X] T020 [US1] Mover `frontend/src/app/users/provider.ts` a `frontend/src/app/users/provider/access.ts`. Corregir imports de interface, mappers y DTO. Seguir importando las direcciones desde `frontend/src/app/users/endpoints.ts` hasta US2. Depende de T007, T013 y T014. Destino de `data-model.md` `Responsabilidad.provider` (frontend) y de la columna `Servicio` `Qué contiene al moverlo` (provider HTTP de acceso)
+- [X] T021 [US1] Corregir imports en `frontend/src/app/users/components/AccessForms.tsx`, `frontend/src/app/users/hooks/useAccess.ts` y `frontend/src/di/users.ts`. No mover `frontend/src/app/users/pages/AccessPage.tsx`, `frontend/src/app/users/pages/AccessPage.test.tsx` ni `frontend/src/app/users/hooks/useAccess.ts`. Depende de T009, T010, T013 y T020. Cajas ya existentes de `data-model.md`: `Responsabilidad.pages`, `Responsabilidad.components` y `Responsabilidad.hooks`
+- [X] T022 [US1] No crear las cajas que `data-model.md` `Responsabilidad` marca vacías: sin `pages/`, `components/` ni `hooks/` en `backend/app/users/`, y sin `routes/` ni `schemas/` en `frontend/src/app/users/`. Citar `Responsabilidad.pages`, `Responsabilidad.components` y `Responsabilidad.hooks` (backend) y `Responsabilidad.routes` y `Responsabilidad.schemas` (frontend)
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -85,9 +85,9 @@ description: "Task list for feature layout and access palette"
 
 ### Implementation for User Story 2
 
-- [ ] T023 [US2] Crear `frontend/src/http/endpoints.ts` con el objeto de `data-model.md` `Entrada del catálogo.Camino` y `Entrada del catálogo.Devuelve` (las tres filas). Sin argumentos en esas hojas, sin `any`, y sin ejecutar la llamada. Depende de T020
-- [ ] T024 [US2] Hacer que `frontend/src/app/users/provider/access.ts` pida esas hojas y no arme la URL. Borrar `frontend/src/app/users/endpoints.ts`. Depende de T023. Solo este provider importa el catálogo, como `data-model.md` `Entrada del catálogo`
-- [ ] T025 [US2] Comprobar que `frontend/src/app/users/pages/AccessPage.tsx`, `frontend/src/app/users/components/AccessForms.tsx`, `frontend/src/app/users/hooks/useAccess.ts` y `frontend/src/app/users/services/accessService.ts` no importan `frontend/src/http/endpoints.ts` ni `frontend/src/http/httpClient.ts`. Depende de T024
+- [X] T023 [US2] Crear `frontend/src/http/endpoints.ts` con el objeto de `data-model.md` `Entrada del catálogo.Camino` y `Entrada del catálogo.Devuelve` (las tres filas). Sin argumentos en esas hojas, sin `any`, y sin ejecutar la llamada. Depende de T020
+- [X] T024 [US2] Hacer que `frontend/src/app/users/provider/access.ts` pida esas hojas y no arme la URL. Borrar `frontend/src/app/users/endpoints.ts`. Depende de T023. Solo este provider importa el catálogo, como `data-model.md` `Entrada del catálogo`
+- [X] T025 [US2] Comprobar que `frontend/src/app/users/pages/AccessPage.tsx`, `frontend/src/app/users/components/AccessForms.tsx`, `frontend/src/app/users/hooks/useAccess.ts` y `frontend/src/app/users/services/accessService.ts` no importan `frontend/src/http/endpoints.ts` ni `frontend/src/http/httpClient.ts`. Depende de T024
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -101,7 +101,7 @@ description: "Task list for feature layout and access palette"
 
 ### Implementation for User Story 3
 
-- [ ] T026 [US3] Reescribir el layout de `AGENTS.md` para que coincida con `contracts/layout.md` y con `data-model.md` `Responsabilidad`: carpetas y módulos de `backend/app/users/` y `frontend/src/app/users/`, catálogo en `frontend/src/http/endpoints.ts`, y `frontend/src/http/httpClient.ts` solo usado por el provider. No redibujar `docs/drawio/schema.drawio` ni `docs/mermaid/frontend-slice.md`. Depende de T022 y T025
+- [X] T026 [US3] Reescribir el layout de `AGENTS.md` para que coincida con `contracts/layout.md` y con `data-model.md` `Responsabilidad`: carpetas y módulos de `backend/app/users/` y `frontend/src/app/users/`, catálogo en `frontend/src/http/endpoints.ts`, y `frontend/src/http/httpClient.ts` solo usado por el provider. No redibujar `docs/drawio/schema.drawio` ni `docs/mermaid/frontend-slice.md`. Depende de T022 y T025
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -111,8 +111,8 @@ description: "Task list for feature layout and access palette"
 
 **Purpose**: Aplicar la paleta que el plan añadió y recorrer `quickstart.md`
 
-- [ ] T027 Sustituir la paleta de la pantalla de acceso en `frontend/src/index.css` con `data-model.md` `Rol de color.background`, `Rol de color.surface`, `Rol de color.accent`, `Rol de color.support` y `Rol de color.text`, respetando `Rol de color` `Se lee sobre`. No pintar `text` sobre `background`. No reemplazar el color de error. Quitar de ese archivo el esquema oscuro que devuelve la paleta anterior. El mapa de tokens está en `contracts/access-appearance.md`. No cambiar textos ni orden en `frontend/src/app/users/pages/AccessPage.tsx` ni en `frontend/src/app/users/components/AccessForms.tsx`
-- [ ] T028 Recorrer `specs/002-feature-layer-layout/quickstart.md` (`make ci` y la pantalla con `make up front`). Depende de T018, T021, T022, T025, T026 y T027
+- [X] T027 Sustituir la paleta de la pantalla de acceso en `frontend/src/index.css` con `data-model.md` `Rol de color.background`, `Rol de color.surface`, `Rol de color.accent`, `Rol de color.support` y `Rol de color.text`, respetando `Rol de color` `Se lee sobre`. No pintar `text` sobre `background`. No reemplazar el color de error. Quitar de ese archivo el esquema oscuro que devuelve la paleta anterior. El mapa de tokens está en `contracts/access-appearance.md`. No cambiar textos ni orden en `frontend/src/app/users/pages/AccessPage.tsx` ni en `frontend/src/app/users/components/AccessForms.tsx`
+- [X] T028 Recorrer `specs/002-feature-layer-layout/quickstart.md` (`make ci` y la pantalla con `make up front`). Depende de T018, T021, T022, T025, T026 y T027
 
 ---
 

@@ -2,7 +2,7 @@
 
 Guía de arquitectura y verificación. Fuente: página **Arquitecture** de `docs/drawio/schema.drawio`, alineada con `docs/mermaid/backend-slice.md` y `docs/mermaid/frontend-slice.md`.
 
-El árbol actual es un esqueleto (FastAPI mínimo y scaffold de Vite). El código nuevo sigue el layout de abajo. No reestructurar lo existente salvo que el cambio lo pida.
+El código nuevo sigue el layout de abajo. Cada caja del slice es una carpeta. Dentro, cada servicio es su propio módulo. No se dejan las capas como archivos sueltos en la raíz de la feature.
 
 ## Arquitectura
 
@@ -14,15 +14,15 @@ Otras features siguen el mismo patrón que `users`, cada una en su carpeta.
 
 ## Backend
 
-Python `>=3.13`, FastAPI. Cada feature vive bajo `backend/app/`. Users, por ejemplo, en `backend/app/users/`, con la arquitectura de sus endpoints:
+Python `>=3.13`, FastAPI. Cada feature vive bajo `backend/app/`. Users, por ejemplo, en `backend/app/users/`. El servicio de cuentas es el módulo `account` de cada capa:
 
 ```text
 backend/app/users/
-  routes → services → interface ← provider
-  schemas → routes
-  dtos → services
-  models → interface
-  mappers   # traducen entre capas; sin reglas de negocio
+  routes/account.py → services/account.py → interface/account.py ← provider/account.py
+  schemas/account.py → routes
+  dtos/account.py → services
+  models/account.py → interface
+  mappers/account.py   # traducen entre capas; sin reglas de negocio
 ```
 
 - `schemas` solo entran por `routes`. `dtos` solo por `services`. `models` solo por `interface`.
@@ -34,21 +34,19 @@ backend/app/users/
 
 Vite SPA con React 19. `frontend/src/app/` no es App Router: no usar server components ni `next/*`.
 
-Cada feature vive bajo `frontend/src/app/`. Users, por ejemplo, en `frontend/src/app/users/`, con todo lo de users:
+Cada feature vive bajo `frontend/src/app/`. Users, por ejemplo, en `frontend/src/app/users/`. El servicio de acceso es el módulo `access` de cada capa:
 
 ```text
 frontend/src/app/users/
-  pages → components → hooks → services → interface ← provider
-  dtos → services
-  models → interface
-  endpoints → provider
-  httpClient → provider
-  mappers
+  pages → components → hooks → services/accessService.ts → interface/access.ts ← provider/access.ts
+  dtos/access.ts → services
+  models/access.ts → interface
+  mappers/access.ts
 ```
 
 - `pages` y `components` no llaman al `provider` ni al cliente HTTP. Pasan por `hooks`.
-- `endpoints` y el `httpClient` solo los usa el `provider`.
-- `httpClient` compartido en `frontend/src/http/`. Cada feature declara sus `endpoints`.
+- El catálogo de direcciones vive en `frontend/src/http/endpoints.ts`, fuera de la feature. Es un objeto: la primera clave es la feature, debajo se anida hasta la función que devuelve la URL. No ejecuta la petición.
+- `httpClient` compartido en `frontend/src/http/httpClient.ts`. El catálogo y el `httpClient` solo los usa el `provider`.
 - `services`, `interface`, `models` y `mappers` no importan React ni el cliente HTTP.
 - Estado global con Zustand, leído y escrito desde `hooks` (`frontend/src/store/`).
 - `DI` en `frontend/src/di/` cablea el `provider` hacia los `hooks`.

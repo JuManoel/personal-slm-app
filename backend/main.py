@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 
 from app.di import lifespan
-from app.users.routes import handle_rejected, router
-from app.users.services import AccountRejected
+from app.users.routes.account import handle_rejected, router
+from app.users.services.account import AccountRejected
 
 app = FastAPI(title="backend", lifespan=lifespan)
 app.include_router(router)

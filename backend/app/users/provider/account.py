@@ -12,8 +12,8 @@ from azure.core.exceptions import ResourceExistsError
 from azure.storage.blob.aio import BlobServiceClient
 from pymongo.errors import DuplicateKeyError
 
-from app.users.interface import UsernameTaken
-from app.users.models import Account, Session
+from app.users.interface.account import UsernameTaken
+from app.users.models.account import Account, Session
 
 
 class AccountDocuments(Protocol):
