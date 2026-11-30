@@ -1,12 +1,21 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.0 → 1.1.0
-- Modified principles: ninguno
-- Added principles:
-  - VI. Backend asíncrono
+- Version change: 1.1.0 → 1.2.0
+- Modified principles:
+  - I. Arquitectura por features e inversión de dependencias
+    (directorio por caja del slice, módulo por servicio, catálogo de
+    endpoints fuera de la feature)
+- Added principles: ninguno
 - Added sections: ninguna
 - Removed sections: ninguna
-- Follow-up TODOs: ninguno
+- Follow-up TODOs:
+  - AGENTS.md sigue describiendo las capas como archivos de la feature y
+    dice que cada feature declara sus endpoints.
+  - La página Arquitecture y docs/mermaid/frontend-slice.md dibujan
+    endpoints dentro del slice. La dependencia se mantiene; el directorio
+    pasa a frontend/src/http/endpoints.ts.
+  - El código de users no se mueve en esta enmienda: backend plano y
+    frontend/src/app/users/endpoints.ts siguen como están.
 -->
 
 # SLM Constitution
@@ -15,9 +24,10 @@ Sync Impact Report
 
 ### I. Arquitectura por features e inversión de dependencias
 
-La fuente de verdad es la página **Arquitecture** de `docs/drawio/schema.drawio`,
-alineada con `docs/mermaid/backend-slice.md`, `docs/mermaid/frontend-slice.md`
-y `AGENTS.md`. Cada feature vive en su carpeta y sigue ese slice.
+La fuente de verdad de las dependencias es la página **Arquitecture** de
+`docs/drawio/schema.drawio`, alineada con `docs/mermaid/backend-slice.md` y
+`docs/mermaid/frontend-slice.md`. Cada feature vive en su carpeta y sigue
+ese slice. El directorio en disco lo fija esta constitución.
 
 - Las dependencias apuntan al puerto (`interface`). `routes` y `pages` MUST NOT
   importar el `provider`.
@@ -28,13 +38,35 @@ y `AGENTS.md`. Cada feature vive en su carpeta y sigue ese slice.
   `services` MUST NOT importar FastAPI ni el `provider`.
 - Frontend: `pages → components → hooks → services → interface ← provider`.
   `pages` y `components` MUST NOT llamar al `provider` ni al cliente HTTP.
-  `endpoints` y `httpClient` solo los usa el `provider`.
+- Cada caja del slice es un directorio bajo la feature, en backend y en
+  frontend. MUST NOT dejarse las capas como archivos hermanos en la raíz de
+  la feature.
+- Dentro de ese directorio, cada servicio es su propio módulo. MUST NOT
+  acumularse los servicios de una capa en un solo archivo.
+- Una capa que la feature no usa MUST NOT crearse vacía. Capas y mappers se
+  crean cuando hay una frontera real. Una pantalla sin esa frontera MUST NOT
+  recibir puertos ni adaptadores vacíos.
 - Los mappers traducen entre capas y MUST NOT contener reglas de negocio.
-  Capas y mappers se crean cuando hay una frontera real. Una pantalla sin esa
-  frontera MUST NOT recibir puertos ni adaptadores vacíos.
+  Cuando el directorio existe, también parte un módulo por servicio.
+- `httpClient` vive en `frontend/src/http/httpClient.ts`. El catálogo de
+  endpoints vive en `frontend/src/http/endpoints.ts`. Ninguno vive bajo
+  `frontend/src/app/{feature}/`. Solo el `provider` los importa.
+- La caja `endpoints` del diagrama conserva esa dependencia. Cambia el
+  directorio: MUST NOT volver a la carpeta de la feature.
+- El catálogo es un solo objeto TypeScript. La clave de primer nivel es la
+  feature. Debajo se anida por recurso o acción, sin tope de profundidad,
+  hasta la hoja. La hoja es una función que devuelve la URL. Los parámetros
+  de ruta van primero y los de query después. Si uno de los dos no existe,
+  ese argumento MUST NOT declararse.
+- Esos parámetros MUST ser tipos explícitos de TypeScript. MUST NOT usarse
+  `any`. El `provider` MUST NOT construir la URL por su cuenta.
+- El catálogo devuelve la URL. MUST NOT ejecutar la petición. Eso queda en
+  `httpClient`.
 
-Rationale: el diagrama ya fija el sentido de las dependencias. Inversión y
-inyección se aplican en esa frontera, no como abstracciones de adorno.
+Rationale: el diagrama fija el sentido de las dependencias. El directorio por
+caja y el módulo por servicio evitan el cajón único de archivos cuando la
+feature gana servicios. Las URLs se navegan por feature desde un catálogo
+compartido. No pertenecen al código de una sola feature.
 
 ### II. Tipos explícitos
 
@@ -175,4 +207,4 @@ constitución y con la página **Arquitecture**.
 - Complejidad extra MUST justificarse contra estos principios. Si no cabe en
   el slice, no entra.
 
-**Version**: 1.1.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-30
+**Version**: 1.2.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-30
