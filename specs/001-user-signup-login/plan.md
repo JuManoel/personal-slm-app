@@ -16,11 +16,11 @@ El backend es FastAPI, con el slice de la página Arquitecture de `docs/drawio/s
 
 **Language/Version**: Python 3.13 (FastAPI) y TypeScript en React 19 (Vite, Node 22)
 
-**Primary Dependencies**: FastAPI, Pydantic, PyMongo, argon2-cffi, hvac, azure-storage-blob. En el frontend, React 19, shadcn (`base-nova`, iconos Lucide) y Zustand solo para la sesión.
+**Primary Dependencies**: FastAPI, Pydantic, PyMongo `AsyncMongoClient`, argon2-cffi, hvac, `azure.storage.blob.aio`. En tests del backend, pytest-asyncio. En el frontend, React 19, shadcn (`base-nova`, iconos Lucide) y Zustand solo para la sesión.
 
 **Storage**: MongoDB 9 para cuentas y sesiones. Vault KV v2 para el espacio de secretos. Azurite (API de Blob) para la carpeta de archivos.
 
-**Testing**: pytest sobre el servicio de cuentas. Vitest y Testing Library sobre la pantalla de acceso. `make ci` es la compuerta. No se testean schemas, DTOs ni models por sí solos.
+**Testing**: pytest-asyncio sobre el servicio de cuentas. Vitest y Testing Library sobre la pantalla de acceso. `make ci` es la compuerta. No se testean schemas, DTOs ni models por sí solos.
 
 **Target Platform**: Linux en Docker Compose. El navegador entra por el frontend. En local, Vite y Uvicorn.
 
@@ -43,12 +43,13 @@ El backend es FastAPI, con el slice de la página Arquitecture de `docs/drawio/s
 | III. Tests de valor | Pasa. Se prueba el servicio (reglas, unicidad, acceso genérico, reserva que no tumba el alta). La pantalla se prueba por lo que la persona ve. No hay tests de schema. |
 | IV. SOLID, eje en S, O, I y D | Pasa. Hasher, repositorio, sesiones y reserva son puertos. L solo se exige si un adaptador sustituye un puerto. No hay jerarquía de herencia. |
 | V. Privilegios mínimos por scope | Pasa con la excepción justificada abajo. La identidad de runtime de Mongo no es root. Vault no usa el token root en las peticiones. Azurite no ofrece una clave por persona. |
+| VI. Backend asíncrono | Pasa. Rutas, servicios, puertos y providers son `async def`. Mongo y Blob usan el cliente asyncio. `hvac` y Argon2, que no tienen cliente async, salen del event loop con `asyncio.to_thread`. Los mappers siguen síncronos. |
 | Stack | Pasa. FastAPI, React + Vite, `uv`, `pnpm`. Sin Next.js. |
 | Compuertas | Pasa. `make ci` y `make up` siguen siendo el cierre. Nginx debe seguir sirviendo la SPA y, además, proxy `/api`. |
 
 ### Revisión después del diseño
 
-Los contratos, el modelo y la guía de arranque no abren otra excepción. La de abajo sigue siendo la única.
+Los contratos, el modelo y la guía de arranque no cambian con el paso a `async def`. La excepción de abajo sigue siendo la única. El principio VI queda cubierto en research.md.
 
 ## Project Structure
 

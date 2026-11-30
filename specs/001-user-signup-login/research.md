@@ -96,10 +96,16 @@ Autocompletado estable: nombre con `autocomplete="username"`, `autocapitalize="n
 
 **Alternatives considered**: Validar solo al teclear. Deshabilitar el botón hasta que el formulario sea válido. Pedir la contraseña dos veces.
 
-## API síncrona
+## API asíncrona
 
-**Decision**: Las rutas de FastAPI son `def`, no `async def`. PyMongo, Argon2 y los clientes de Vault y Blob bloquean. FastAPI los ejecuta en el threadpool.
+**Decision**: Toda la API se declara `async def`. Eso incluye `routes`, `services`, `interface` y `provider` de cuentas, y también `/` y `/health`. Los mappers y las funciones puras, como las reglas de la contraseña, siguen siendo síncronas.
 
-**Rationale**: Un `await` alrededor de una llamada bloqueante congela el event loop. No hay un cliente async ya elegido en el repo.
+Mongo usa `AsyncMongoClient` de PyMongo 4.18 (`from pymongo import AsyncMongoClient`). Blob usa `azure.storage.blob.aio.BlobServiceClient`. Las llamadas se esperan con `await`. No se usa el cliente síncrono de ninguno de los dos.
 
-**Alternatives considered**: Motor y clientes async, que añadirían una pila paralela para una sola feature.
+`hvac` y Argon2id solo publican API síncrona. El método del `provider` sigue siendo `async def` y la llamada sale del event loop con `asyncio.to_thread`. El servicio no importa esos clientes.
+
+Los tests del servicio son corrutinas. Hace falta `pytest-asyncio` en el grupo dev.
+
+**Rationale**: La constitución 1.1.0 exige el camino asíncrono de la ruta al cliente. PyMongo ya trae cliente asyncio, así que Motor sería un segundo driver. Un `def` de ruta, o un `await` de código bloqueante dentro de `async def`, deja el event loop parado.
+
+**Alternatives considered**: Dejar las rutas en `def` y fiarse del threadpool de FastAPI. Queda fuera de la constitución. Motor, que duplica el driver que PyMongo ya ofrece. Llamar a `hvac` o a Argon2 directamente dentro de `async def`, que bloquea el loop.
