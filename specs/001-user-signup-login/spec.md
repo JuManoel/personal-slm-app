@@ -8,6 +8,13 @@
 
 **Input**: User description: "Para esa app vamos empezar con la parte de gestion de usuarios. se requiere que un usuario tenga como atributos, username (unique), password (size 8, 1 upper, 1 low, 1 special character), dia que nascio. en esta app no vamos tener esa cuestion de roles. por eso nos podemos relajar en esa parte. y la parte de creacion sera en el mismo login, algo como: aun no tienes cuenta? creala. la contraseña debe estar hasheada con un protocolo seguro. y debemos crear un index unique para el user name."
 
+## Clarifications
+
+### Session 2026-11-30
+
+- Q: ¿La contraseña debe incluir al menos un número? → A: Sí, al menos un número
+- Q: ¿Puede la contraseña contener espacios? → A: No; ningún espacio ni otro carácter en blanco
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Crear la cuenta desde el acceso (Priority: P1)
@@ -23,8 +30,8 @@ Una persona llega a la pantalla de acceso. No tiene cuenta. En esa misma pantall
 1. **Given** que no hay una sesión abierta, **When** la persona abre el acceso, **Then** ve el formulario de entrada y la invitación «¿Aún no tienes cuenta? Créala.».
 2. **Given** la invitación, **When** la persona elige crear la cuenta, **Then** el alta pide nombre de usuario, contraseña y día de nacimiento en esa misma pantalla de acceso, y puede volver a la entrada sin crear nada.
 3. **Given** el alta, **When** envía un nombre libre, una contraseña que cumple las reglas y un día de nacimiento pasado o de hoy, **Then** la cuenta queda guardada, la persona entra como esa cuenta y solo ve la suya.
-4. **Given** el alta, **When** la contraseña tiene menos de 8 caracteres, o le falta una mayúscula, una minúscula o un carácter que no es letra ni número, **Then** la cuenta no se crea y se indica qué regla falló.
-5. **Given** el alta, **When** la contraseña tiene 8 caracteres con al menos una mayúscula, una minúscula y un carácter que no es letra ni número, **Then** la contraseña se acepta aunque no incluya un dígito.
+4. **Given** el alta, **When** la contraseña tiene menos de 8 caracteres, le falta una mayúscula, una minúscula, un número o un carácter que no es letra ni número, o contiene un espacio u otro blanco, **Then** la cuenta no se crea y se indica qué regla falló.
+5. **Given** el alta, **When** la contraseña tiene al menos 8 caracteres, una mayúscula, una minúscula, un número, un carácter que no es letra ni número, y ningún espacio ni blanco, **Then** la contraseña se acepta.
 6. **Given** el alta, **When** falta el día de nacimiento, no es una fecha real o es posterior a hoy, **Then** la cuenta no se crea.
 7. **Given** el alta, **When** el nombre está vacío, son solo espacios, o tiene menos de 3 o más de 32 caracteres al recortar los extremos, **Then** la cuenta no se crea.
 8. **Given** que ya existe la cuenta «Ana», **When** otra persona intenta crear «ana» o « Ana », **Then** el alta se rechaza, se explica que el nombre está ocupado y sigue existiendo una sola cuenta.
@@ -71,9 +78,9 @@ La persona que ya entró puede cerrar la sesión. A partir de ese momento hace f
 ### Edge Cases
 
 - El nombre «Ana» y «ana» son la misma cuenta. «José» y «Jose» son nombres distintos.
-- Los espacios al inicio o al final del nombre no crean otra cuenta. Los espacios dentro de la contraseña sí cuentan, y no se recortan.
-- Una contraseña de exactamente 8 caracteres que cumple las tres clases de carácter es válida. Una de 7 no lo es, aunque cumpla las tres clases.
-- Un carácter especial es cualquiera que no sea letra ni número. La letra «Ñ» cuenta como letra. Un espacio en la contraseña cuenta como carácter especial.
+- Los espacios al inicio o al final del nombre no crean otra cuenta. Un espacio o cualquier blanco dentro de la contraseña no se quita: la contraseña se rechaza.
+- Una contraseña de exactamente 8 caracteres que cumple las cuatro clases (mayúscula, minúscula, número y carácter especial) y no tiene blancos es válida. Una de 7 no lo es, aunque cumpla las cuatro clases.
+- Un carácter especial es cualquiera que no sea letra, número ni blanco. La letra «Ñ» cuenta como letra. Un espacio, un tabulador o un salto de línea no cuenta como carácter especial.
 - La fecha 31 de febrero, o cualquier fecha que no exista, se rechaza. La fecha de hoy se acepta. Una fecha futura no.
 - Si dos personas eligen el mismo nombre al mismo tiempo, solo una cuenta se guarda.
 - Quien pueda leer las cuentas guardadas no puede reconstruir la contraseña ni encontrarla escrita tal cual.
@@ -88,7 +95,7 @@ La persona que ya entró puede cerrar la sesión. A partir de ese momento hace f
 - **FR-002**: El sistema MUST crear una cuenta solo con nombre de usuario, contraseña y día de nacimiento. MUST NOT pedir correo, rol ni otros datos en esta entrega.
 - **FR-003**: El sistema MUST tratar el nombre como obligatorio, único sin distinguir mayúsculas y sin contar los espacios de los extremos. Tras recortar, MUST tener entre 3 y 32 caracteres y MUST contener solo letras, números y guion bajo.
 - **FR-004**: El sistema MUST impedir que existan dos cuentas con el mismo nombre, también cuando las dos altas ocurren a la vez. La segunda MUST rechazarse con el aviso de que el nombre está ocupado, y MUST NOT quedar guardada.
-- **FR-005**: El sistema MUST rechazar una contraseña con menos de 8 caracteres, o sin al menos una mayúscula, una minúscula y un carácter que no sea letra ni número. MUST indicar cuál de esas reglas falló. MUST NOT exigir un dígito. MUST NOT aceptar una contraseña de más de 128 caracteres.
+- **FR-005**: El sistema MUST rechazar una contraseña que tenga menos de 8 caracteres, que le falte una mayúscula, una minúscula, un número o un carácter que no sea letra ni número, o que contenga un espacio u otro carácter en blanco. MUST indicar cuál de esas reglas falló. MUST NOT aceptar una contraseña de más de 128 caracteres. MUST NOT quitar espacios para volver válida una contraseña.
 - **FR-006**: El sistema MUST guardar la contraseña solo de forma que no se pueda volver a leer. MUST NOT guardar ni mostrar la contraseña escrita por la persona. El acceso MUST comprobar la contraseña contra esa forma protegida y MUST NOT devolver la contraseña original.
 - **FR-007**: El sistema MUST permitir entrar con el nombre y la contraseña de una cuenta ya creada, sin distinguir mayúsculas en el nombre. Tras un alta válida, la persona MUST quedar dentro de esa cuenta sin repetir la contraseña.
 - **FR-008**: El sistema MUST usar el mismo aviso cuando el nombre no existe y cuando la contraseña es incorrecta. Ese aviso MUST NOT indicar cuál de los dos falló.
@@ -108,7 +115,7 @@ La persona que ya entró puede cerrar la sesión. A partir de ese momento hace f
 
 - **SC-001**: Una persona con datos válidos completa el alta y queda dentro de su cuenta en menos de 2 minutos.
 - **SC-002**: El 100 % de los intentos de alta con un nombre ya usado se rechazan y no dejan una segunda cuenta, incluidas las dos altas simultáneas con el mismo nombre.
-- **SC-003**: El 100 % de las contraseñas que incumplen una regla se rechazan, con indicación de la regla, y no crean cuenta.
+- **SC-003**: El 100 % de las contraseñas que incumplen una regla se rechazan, con indicación de la regla, y no crean cuenta. Eso incluye las que no tienen un número y las que contienen un espacio u otro blanco.
 - **SC-004**: En una revisión de las cuentas guardadas, ninguna contraseña almacenada es igual a la que la persona escribió, y a partir de lo guardado no se puede obtener la contraseña original.
 - **SC-005**: Al menos el 95 % de las personas que traen datos válidos completan el alta en el primer intento.
 - **SC-006**: El 100 % de los accesos con nombre desconocido o contraseña incorrecta muestran el mismo aviso y no abren una cuenta.
@@ -117,7 +124,7 @@ La persona que ya entró puede cerrar la sesión. A partir de ese momento hace f
 ## Assumptions
 
 - «Size 8» de la contraseña se interpreta como longitud mínima de 8, no como longitud exacta. El máximo es 128 caracteres para acotar lo que una persona puede pegar.
-- No se exige un número en la contraseña. Un carácter especial es cualquiera que no sea letra ni número. Las letras incluyen letras con tilde o eñe. Los espacios de la contraseña no se recortan.
+- La contraseña exige al menos un número, además de una mayúscula, una minúscula y un carácter especial. Un carácter especial es cualquiera que no sea letra, número ni blanco. Las letras incluyen letras con tilde o eñe. Un espacio, un tabulador o un salto de línea invalida la contraseña y no se elimina para aceptarla.
 - El nombre de usuario se compara sin distinguir mayúsculas y sin los espacios de los extremos. Las tildes distinguen nombres: «José» y «Jose» pueden ser dos cuentas. El nombre admite letras, números y guion bajo, de 3 a 32 caracteres.
 - El día de nacimiento es un dato de la cuenta, no una condición para permitir o prohibir el alta por edad. Hoy es una fecha válida. No se pide hora.
 - Hay un solo campo de contraseña en el alta. No se pide repetirla.
