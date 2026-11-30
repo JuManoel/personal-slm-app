@@ -201,7 +201,9 @@ code {
   * {
     @apply border-border outline-ring/50;}
   body {
-    @apply bg-background text-foreground;}
+    @apply text-foreground;
+    background: linear-gradient(to bottom, #2453ff, #f7f9ff);
+  }
   [data-slot="card"] {
     border: 2px solid var(--primary);
   }
