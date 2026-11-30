@@ -1,16 +1,16 @@
 ---
-description: "Task list for feature layout and access palette"
+description: "Task list for the access palette correction"
 ---
 
-# Tasks: Organización por responsabilidades y catálogo de direcciones
+# Tasks: Corregir el uso de la paleta de acceso
 
 **Input**: Design documents from `/specs/002-feature-layer-layout/`
 
 **Prerequisites**: plan.md, spec.md, research.md, data-model.md, contracts/
 
-**Tests**: No se escriben tests nuevos. La spec no los pide y `research.md` rechaza asserts de cadenas de URL. Al mover módulos se actualizan los imports de `backend/tests/users/test_account_service.py` y se deja `frontend/src/app/users/pages/AccessPage.test.tsx` donde está. La compuerta sigue siendo `make ci`.
+**Tests**: No se escriben tests nuevos. La spec no los pide. El aspecto se comprueba con `specs/002-feature-layer-layout/quickstart.md`.
 
-**Organization**: Una fase por historia de `spec.md`. La paleta, pedida en el plan y no como historia, cierra en Polish.
+**Organization**: Las historias de carpetas, catálogo y guía ya están hechas. Esta lista no las vuelve a abrir. La única implementación nueva es el color de la decisión 9 de `research.md`.
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -20,26 +20,24 @@ description: "Task list for feature layout and access palette"
 
 ## Path Conventions
 
-- Backend: `backend/app/users/`, `backend/app/di.py`, `backend/main.py`, `backend/tests/users/`
-- Frontend: `frontend/src/app/users/`, `frontend/src/http/`, `frontend/src/di/`, `frontend/src/index.css`
-- Guía: `AGENTS.md`
+- Color: `frontend/src/index.css`, `frontend/src/app/users/components/AccessForms.tsx`
+- Lo ya cerrado y que no se toca: `backend/app/users/`, `frontend/src/http/endpoints.ts`, `AGENTS.md`
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Cerrar el alcance antes de mover archivos. No hay proyecto nuevo ni dependencias nuevas.
+**Purpose**: Cerrar el alcance. No hay dependencia nueva ni archivo de configuración de Tailwind.
 
-- [X] T001 No añadir paquetes en `backend/pyproject.toml` ni en `frontend/package.json`. El traslado y la paleta usan el stack que ya está
+- [ ] T001 No añadir paquetes en `frontend/package.json` ni en `backend/pyproject.toml`, y no crear `frontend/tailwind.config.js`. El color se declara en `frontend/src/index.css`
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Dejar quietos el cliente HTTP y los composition roots. Las historias solo cambian imports de esos roots, no los mueven.
+**Purpose**: Conservar el color de error y no reabrir el traslado de carpetas.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [X] T002 Dejar `frontend/src/http/httpClient.ts` en su sitio y sin cambiar `postJson`, `getJson` ni `deleteJson`. El catálogo de US2 se coloca al lado, no dentro del cliente
-- [X] T003 Mantener el cableado solo en `backend/app/di.py` y `frontend/src/di/users.ts`. No mover DI dentro de `backend/app/users/` ni de `frontend/src/app/users/`
+- [ ] T002 Dejar `--destructive` como está en `frontend/src/index.css`. No es uno de los cinco roles de `data-model.md` `Rol de color`. No mover archivos bajo `backend/app/users/` ni bajo `frontend/src/app/users/` salvo la clase que nombra T004
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -47,31 +45,14 @@ description: "Task list for feature layout and access palette"
 
 ## Phase 3: User Story 1 - Encontrar cada servicio en su sitio (Priority: P1) 🎯 MVP
 
-**Goal**: Cada responsabilidad en uso de `users` está en su carpeta, y el único servicio es su propio módulo, en los dos lados. Alta, entrada, sesión y salida siguen igual.
+**Goal**: La pantalla de acceso usa la paleta como la vista previa de modern-16. Las carpetas de esta historia no se vuelven a mover.
 
-**Independent Test**: Se recorre `backend/app/users/` y `frontend/src/app/users/` y cada caja usada es una carpeta, con el servicio en su módulo. Con los mismos datos de antes, crear cuenta, entrar, ver la sesión y salir da el mismo resultado.
+**Independent Test**: El lienzo es claro, el botón primario es el azul de marca, el texto que se lee es oscuro y la invitación a crear cuenta es el azul de texto. Alta, entrada, sesión y salida siguen igual.
 
 ### Implementation for User Story 1
 
-- [X] T004 [P] [US1] Mover `backend/app/users/models.py` a `backend/app/users/models/account.py` y crear `backend/app/users/models/__init__.py` vacío, sin reexportar. Destino de `data-model.md` `Responsabilidad.models` (backend), `Feature.Nombre`, `Feature.Lados` y `Feature.Servicios` (cuenta), `Servicio.Módulo` (`account`)
-- [X] T005 [P] [US1] Mover `backend/app/users/dtos.py` a `backend/app/users/dtos/account.py` con `backend/app/users/dtos/__init__.py` vacío, sin reexportar. Destino de `data-model.md` `Responsabilidad.dtos` (backend)
-- [X] T006 [P] [US1] Mover `backend/app/users/schemas.py` a `backend/app/users/schemas/account.py` con `backend/app/users/schemas/__init__.py` vacío, sin reexportar. Destino de `data-model.md` `Responsabilidad.schemas` (backend)
-- [X] T007 [P] [US1] Mover `frontend/src/app/users/dtos.ts` a `frontend/src/app/users/dtos/access.ts`. Destino de `data-model.md` `Responsabilidad.dtos` (frontend), `Feature.Lados` y `Feature.Servicios` (acceso), `Servicio.Módulo` (`access`)
-- [X] T008 [P] [US1] Mover `frontend/src/app/users/models.ts` a `frontend/src/app/users/models/access.ts`. Destino de `data-model.md` `Responsabilidad.models` (frontend)
-- [X] T009 [P] [US1] Mover `frontend/src/app/users/credentials.ts` a `frontend/src/app/users/components/credentials.ts`. No es caja del slice; `data-model.md` `Responsabilidad.components` lo deja en esa carpeta
-- [X] T010 [P] [US1] Mover `frontend/src/app/users/messages.ts` a `frontend/src/app/users/components/messages.ts`. No es caja del slice; `data-model.md` `Responsabilidad.components` lo deja en esa carpeta
-- [X] T011 [US1] Mover `backend/app/users/interface.py` a `backend/app/users/interface/account.py` con `__init__.py` vacío, sin reexportar, e importar modelos desde `app.users.models.account`. Depende de T004. Destino de `data-model.md` `Responsabilidad.interface` (backend)
-- [X] T012 [US1] Mover `backend/app/users/mappers.py` a `backend/app/users/mappers/account.py` con `__init__.py` vacío, sin reexportar, e importar desde `app.users.dtos.account` y `app.users.schemas.account`. Depende de T005 y T006. Destino de `data-model.md` `Responsabilidad.mappers` (backend)
-- [X] T013 [US1] Mover `frontend/src/app/users/interface.ts` a `frontend/src/app/users/interface/access.ts` e importar los DTO desde `@/app/users/dtos/access`. Depende de T007. Destino de `data-model.md` `Responsabilidad.interface` (frontend)
-- [X] T014 [US1] Mover `frontend/src/app/users/mappers.ts` a `frontend/src/app/users/mappers/access.ts` e importar los DTO desde `@/app/users/dtos/access`. Depende de T007. Destino de `data-model.md` `Responsabilidad.mappers` (frontend)
-- [X] T015 [US1] Mover `backend/app/users/services.py` a `backend/app/users/services/account.py` con `__init__.py` vacío, sin reexportar. Corregir imports a `app.users.dtos.account`, `app.users.interface.account` y `app.users.models.account`. Depende de T004, T005 y T011. Destino de `data-model.md` `Responsabilidad.services` (backend) y de la columna `Servicio` `Qué contiene al moverlo` (`AccountService` y el rechazo)
-- [X] T016 [US1] Mover `backend/app/users/provider.py` a `backend/app/users/provider/account.py` con `__init__.py` vacío, sin reexportar. Los adaptadores de la misma cuenta viajan en ese único módulo. Corregir imports a `app.users.interface.account` y `app.users.models.account`. Depende de T004 y T011. Destino de `data-model.md` `Responsabilidad.provider` (backend) y de la columna `Servicio` `Qué contiene al moverlo`
-- [X] T017 [US1] Mover `backend/app/users/routes.py` a `backend/app/users/routes/account.py` con `__init__.py` vacío, sin reexportar. Corregir imports a `app.users.mappers.account`, `app.users.schemas.account` y `app.users.services.account`. Depende de T006, T012 y T015. Destino de `data-model.md` `Responsabilidad.routes` (backend)
-- [X] T018 [US1] Actualizar imports en `backend/app/di.py`, `backend/main.py` y `backend/tests/users/test_account_service.py` hacia `app.users.provider.account`, `app.users.services.account`, `app.users.routes.account`, `app.users.dtos.account`, `app.users.interface.account` y `app.users.models.account`. Depende de T015, T016 y T017. No añadir casos de test
-- [X] T019 [US1] Corregir imports en `frontend/src/app/users/services/accessService.ts` hacia `@/app/users/interface/access` y `@/app/users/dtos/access`. El archivo no se mueve. Depende de T007 y T013. Destino de `data-model.md` `Responsabilidad.services` (frontend) y `Servicio.Módulo` (`access`, `createAccessService`)
-- [X] T020 [US1] Mover `frontend/src/app/users/provider.ts` a `frontend/src/app/users/provider/access.ts`. Corregir imports de interface, mappers y DTO. Seguir importando las direcciones desde `frontend/src/app/users/endpoints.ts` hasta US2. Depende de T007, T013 y T014. Destino de `data-model.md` `Responsabilidad.provider` (frontend) y de la columna `Servicio` `Qué contiene al moverlo` (provider HTTP de acceso)
-- [X] T021 [US1] Corregir imports en `frontend/src/app/users/components/AccessForms.tsx`, `frontend/src/app/users/hooks/useAccess.ts` y `frontend/src/di/users.ts`. No mover `frontend/src/app/users/pages/AccessPage.tsx`, `frontend/src/app/users/pages/AccessPage.test.tsx` ni `frontend/src/app/users/hooks/useAccess.ts`. Depende de T009, T010, T013 y T020. Cajas ya existentes de `data-model.md`: `Responsabilidad.pages`, `Responsabilidad.components` y `Responsabilidad.hooks`
-- [X] T022 [US1] No crear las cajas que `data-model.md` `Responsabilidad` marca vacías: sin `pages/`, `components/` ni `hooks/` en `backend/app/users/`, y sin `routes/` ni `schemas/` en `frontend/src/app/users/`. Citar `Responsabilidad.pages`, `Responsabilidad.components` y `Responsabilidad.hooks` (backend) y `Responsabilidad.routes` y `Responsabilidad.schemas` (frontend)
+- [ ] T003 [US1] Reasignar los tokens de `frontend/src/index.css` según `data-model.md` `Rol de color.surface` (lienzo y tarjeta), `Rol de color.background` (relleno del botón primario, marco de `[data-slot=card]` y anillo de foco; no es el lienzo), `Rol de color.accent` (título, etiquetas, descripciones y texto de campo; no es el relleno del botón) y `Rol de color.support` (borde de campo; no es el lienzo ni el texto). No restaurar `prefers-color-scheme` ni `.dark`. Depende de T002
+- [ ] T004 [US1] En `frontend/src/app/users/components/AccessForms.tsx`, quitar `bg-card text-card-foreground` del botón de mostrar u ocultar contraseña. Pintar «¿Aún no tienes cuenta? Créala.» y «Ya tengo cuenta» con `data-model.md` `Rol de color.text`, sin relleno de `Rol de color.background`. Depende de T003
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -79,15 +60,13 @@ description: "Task list for feature layout and access palette"
 
 ## Phase 4: User Story 2 - Buscar una dirección en el catálogo (Priority: P2)
 
-**Goal**: Las tres direcciones del acceso se leen en un catálogo compartido, fuera de la feature, bajando por feature, recurso y acción. Pedir la dirección no llama a la red.
+**Goal**: El catálogo ya cumple la historia. Esta corrección no lo cambia.
 
-**Independent Test**: Desde `frontend/src/http/endpoints.ts` se llega a las tres direcciones de `data-model.md` `Entrada del catálogo`. `frontend/src/app/users/` ya no las define. Alta, entrada, sesión y salida siguen igual.
+**Independent Test**: `frontend/src/http/endpoints.ts` sigue igual que antes de esta lista.
 
 ### Implementation for User Story 2
 
-- [X] T023 [US2] Crear `frontend/src/http/endpoints.ts` con el objeto de `data-model.md` `Entrada del catálogo.Camino` y `Entrada del catálogo.Devuelve` (las tres filas). Sin argumentos en esas hojas, sin `any`, y sin ejecutar la llamada. Depende de T020
-- [X] T024 [US2] Hacer que `frontend/src/app/users/provider/access.ts` pida esas hojas y no arme la URL. Borrar `frontend/src/app/users/endpoints.ts`. Depende de T023. Solo este provider importa el catálogo, como `data-model.md` `Entrada del catálogo`
-- [X] T025 [US2] Comprobar que `frontend/src/app/users/pages/AccessPage.tsx`, `frontend/src/app/users/components/AccessForms.tsx`, `frontend/src/app/users/hooks/useAccess.ts` y `frontend/src/app/users/services/accessService.ts` no importan `frontend/src/http/endpoints.ts` ni `frontend/src/http/httpClient.ts`. Depende de T024
+- [ ] T005 [P] [US2] No editar `frontend/src/http/endpoints.ts`. Las tres hojas de `data-model.md` `Entrada del catálogo.Camino` y `Entrada del catálogo.Devuelve` se quedan
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
@@ -95,13 +74,13 @@ description: "Task list for feature layout and access palette"
 
 ## Phase 5: User Story 3 - Leer la misma organización en la guía (Priority: P3)
 
-**Goal**: `AGENTS.md` describe carpeta por responsabilidad, módulo por servicio y el catálogo compartido, y no contradice el árbol ya movido.
+**Goal**: La guía ya describe las carpetas. El color no la cambia.
 
-**Independent Test**: Quien lee solo `AGENTS.md` dice dónde está cada responsabilidad de `users` y dónde están las direcciones. Comparado con el árbol, no hay contradicción.
+**Independent Test**: `AGENTS.md` no gana ni pierde reglas de layout en esta lista.
 
 ### Implementation for User Story 3
 
-- [X] T026 [US3] Reescribir el layout de `AGENTS.md` para que coincida con `contracts/layout.md` y con `data-model.md` `Responsabilidad`: carpetas y módulos de `backend/app/users/` y `frontend/src/app/users/`, catálogo en `frontend/src/http/endpoints.ts`, y `frontend/src/http/httpClient.ts` solo usado por el provider. No redibujar `docs/drawio/schema.drawio` ni `docs/mermaid/frontend-slice.md`. Depende de T022 y T025
+- [ ] T006 [P] [US3] No editar `AGENTS.md`
 
 **Checkpoint**: All user stories should now be independently functional
 
@@ -109,10 +88,9 @@ description: "Task list for feature layout and access palette"
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-**Purpose**: Aplicar la paleta que el plan añadió y recorrer `quickstart.md`
+**Purpose**: Comprobar la pantalla contra el contrato nuevo
 
-- [X] T027 Sustituir la paleta de la pantalla de acceso en `frontend/src/index.css` con `data-model.md` `Rol de color.background`, `Rol de color.surface`, `Rol de color.accent`, `Rol de color.support` y `Rol de color.text`, respetando `Rol de color` `Se lee sobre`. No pintar `text` sobre `background`. No reemplazar el color de error. Quitar de ese archivo el esquema oscuro que devuelve la paleta anterior. El mapa de tokens está en `contracts/access-appearance.md`. No cambiar textos ni orden en `frontend/src/app/users/pages/AccessPage.tsx` ni en `frontend/src/app/users/components/AccessForms.tsx`
-- [X] T028 Recorrer `specs/002-feature-layer-layout/quickstart.md` (`make ci` y la pantalla con `make up front`). Depende de T018, T021, T022, T025, T026 y T027
+- [ ] T007 Recorrer la sección 4 de `specs/002-feature-layer-layout/quickstart.md` y `contracts/access-appearance.md`. Depende de T004
 
 ---
 
@@ -121,51 +99,34 @@ description: "Task list for feature layout and access palette"
 ### Phase Dependencies
 
 - **Setup (Phase 1)**: Sin dependencias
-- **Foundational (Phase 2)**: Depende de Setup. Bloquea las historias
-- **User Stories (Phase 3+)**: Dependen de Foundational
-- **Polish (Phase 6)**: Depende de las historias que se quieran cerrar. `make ci` del quickstart exige US1 y US2. La comparación de la guía exige US3. El color exige T027
+- **Foundational (Phase 2)**: Depende de Setup. Bloquea el resto
+- **User Stories**: US1 depende de Foundational. US2 y US3 no tienen código nuevo
+- **Polish**: Depende de T004
 
 ### User Story Dependencies
 
-- **User Story 1 (P1)**: Empieza tras Foundational. No depende de US2 ni US3
-- **User Story 2 (P2)**: Empieza tras T020. Edita `frontend/src/app/users/provider/access.ts`, así que no corre en paralelo con el traslado de ese archivo
-- **User Story 3 (P3)**: Empieza tras T022 y T025. La guía se compara con el árbol ya movido y con el catálogo ya fuera de la feature
+- **User Story 1 (P1)**: Es la única que cambia color. No depende de US2 ni US3
+- **User Story 2 (P2)**: Ya está hecha. T005 solo la protege
+- **User Story 3 (P3)**: Ya está hecha. T006 solo la protege
 
 ### Within Each User Story
 
-- No hay tests nuevos que escribir antes
-- En US1, modelos, DTO y schemas antes que interface, mappers, servicio, provider y routes
-- En US2, el catálogo antes que el provider
-- US3 después de que el árbol y el catálogo existan
+- No hay tests nuevos
+- T003 antes que T004, porque el botón de texto usa el token que T003 deja en `frontend/src/index.css`
 
 ### Parallel Opportunities
 
-- T004, T005, T006, T007, T008, T009 y T010 tocan archivos distintos y pueden ir juntas
-- Tras esa ola, T011 puede ir con T012, y T013 con T014
-- T015 puede ir con T016 cuando T011 ya terminó
-- T019 puede ir con T020 cuando T013 y T014 ya terminaron
-- US2 no se paraleliza con T020
-- T027 solo toca `frontend/src/index.css` y puede adelantarse junto a US1 si no se espera al cierre del quickstart
+- T005 y T006 tocan archivos distintos y pueden ir juntas, también mientras corre T003
+- T003 y T004 no van en paralelo: T004 edita la clase después del token
 
 ---
 
-## Parallel Example: User Story 1
+## Parallel Example: User Story 2 y User Story 3
 
 ```bash
-# Primera ola, archivos distintos:
-Task: "Mover backend/app/users/models.py a backend/app/users/models/account.py"
-Task: "Mover backend/app/users/dtos.py a backend/app/users/dtos/account.py"
-Task: "Mover backend/app/users/schemas.py a backend/app/users/schemas/account.py"
-Task: "Mover frontend/src/app/users/dtos.ts a frontend/src/app/users/dtos/access.ts"
-Task: "Mover frontend/src/app/users/models.ts a frontend/src/app/users/models/access.ts"
-Task: "Mover frontend/src/app/users/credentials.ts a frontend/src/app/users/components/credentials.ts"
-Task: "Mover frontend/src/app/users/messages.ts a frontend/src/app/users/components/messages.ts"
-
-# Segunda ola, cuando la primera terminó:
-Task: "Mover backend/app/users/interface.py a backend/app/users/interface/account.py"
-Task: "Mover backend/app/users/mappers.py a backend/app/users/mappers/account.py"
-Task: "Mover frontend/src/app/users/interface.ts a frontend/src/app/users/interface/access.ts"
-Task: "Mover frontend/src/app/users/mappers.ts a frontend/src/app/users/mappers/access.ts"
+# No cambian código. Pueden cerrarse juntas:
+Task: "No editar frontend/src/http/endpoints.ts"
+Task: "No editar AGENTS.md"
 ```
 
 ---
@@ -174,33 +135,28 @@ Task: "Mover frontend/src/app/users/mappers.ts a frontend/src/app/users/mappers/
 
 ### MVP First (User Story 1 Only)
 
-1. Completar Phase 1 y Phase 2
-2. Completar Phase 3 (T004–T022)
-3. **STOP and VALIDATE**: recorrer las carpetas y repetir alta, entrada, sesión y salida
-4. El catálogo y la guía pueden esperar
+1. Completar T001 y T002
+2. Completar T003 y T004
+3. **STOP and VALIDATE**: la pantalla de acceso contra `contracts/access-appearance.md`
+4. T005 y T006 no aportan color
 
 ### Incremental Delivery
 
 1. Setup + Foundational
-2. User Story 1 → carpetas y flujos de acceso iguales
-3. User Story 2 → direcciones fuera de la feature
-4. User Story 3 → `AGENTS.md` alineada
-5. Polish → paleta y `quickstart.md`
+2. User Story 1 → color corregido
+3. User Story 2 y 3 → confirmar que no se tocaron
+4. Polish → quickstart
 
 ### Parallel Team Strategy
 
-1. Todos cierran Setup y Foundational
-2. Una persona mueve el backend (T004–T006, T011, T012, T015–T018) y otra el frontend (T007–T010, T013, T014, T019–T021)
-3. US2 empieza cuando T020 terminó
-4. US3 empieza cuando el árbol y el catálogo ya están
-5. La paleta (T027) puede ir en paralelo porque solo edita `frontend/src/index.css`
+1. Una persona hace T003 y después T004
+2. Otra puede cerrar T005 y T006 a la vez, sin esperar el color
 
 ---
 
 ## Notes
 
 - [P] = otro archivo, sin depender de una tarea incompleta
-- Cada historia se puede cerrar y comprobar sola, con la dependencia de US2 sobre T020 y la de US3 sobre el árbol
-- No hace falta ver fallar un test nuevo: no se añaden
-- Parar en un checkpoint para comprobar esa historia antes de seguir
-- No dejar el archivo viejo al lado del nuevo. `git mv` evita la copia
+- No rehacer el traslado de carpetas. Esa lista anterior ya se ejecutó
+- La decisión 6 de `research.md` está superada. La que manda es la 9
+- Parar en el checkpoint de US1 para mirar la pantalla antes de dar la lista por cerrada
