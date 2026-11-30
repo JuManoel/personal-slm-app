@@ -14,6 +14,8 @@
 
 - Q: ¿La contraseña debe incluir al menos un número? → A: Sí, al menos un número
 - Q: ¿Puede la contraseña contener espacios? → A: No; ningún espacio ni otro carácter en blanco
+- Q: Tras crear la cuenta, ¿se reserva un espacio de secretos y una carpeta de archivos? → A: Sí, con prioridad baja. Si no se puede, el alta sigue adelante.
+- Q: ¿Cómo se identifican ese espacio y esa carpeta? → A: Secretos: forma irrecuperable del nombre y, dentro, un hueco por proveedor futuro. Archivos: carpeta con el nombre de usuario.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -75,6 +77,24 @@ La persona que ya entró puede cerrar la sesión. A partir de ese momento hace f
 
 ---
 
+### User Story 4 - Reservar el espacio privado (Priority: P4)
+
+Después de un alta válida, y solo si se puede, la cuenta queda con un espacio propio para secretos futuros y una carpeta propia para archivos. La persona no llena nada más ni ve un paso extra. Si no se puede reservar, la cuenta se crea igual y la persona entra.
+
+**Why this priority**: Entrar ya tiene valor sin este paso. El espacio y la carpeta dejan separado, desde el primer día, lo que más adelante será de esa persona. Por eso va detrás del alta, del acceso y del cierre de sesión.
+
+**Independent Test**: Con el almacén de secretos y el de archivos disponibles, un alta válida deja un espacio de secretos y una carpeta. Si no se pueden reservar, la misma alta crea la cuenta y la persona entra.
+
+**Acceptance Scenarios**:
+
+1. **Given** un alta válida y ambos almacenes disponibles, **When** la cuenta queda creada, **Then** existe un solo espacio de secretos de esa cuenta, identificado con una forma del nombre que no se puede volver a leer, y una sola carpeta de archivos con el nombre de usuario guardado.
+2. **Given** ese espacio recién reservado, **When** se revisa, **Then** todavía no hay un hueco de proveedor dentro, porque esta entrega no tiene proveedores.
+3. **Given** las cuentas «José» y «Jose», **When** las dos se crean con los almacenes disponibles, **Then** cada una tiene su espacio de secretos y su carpeta, y ninguna ve los de la otra.
+4. **Given** la cuenta «Ana», **When** alguien intenta otra alta como «ana», **Then** no aparece un segundo espacio ni una segunda carpeta, porque la segunda alta no crea otra cuenta.
+5. **Given** un alta válida y un almacén que no puede reservar el espacio, **When** la persona termina el alta, **Then** la cuenta existe, la persona entra y el alta no se muestra como fallida por ese motivo.
+
+---
+
 ### Edge Cases
 
 - El nombre «Ana» y «ana» son la misma cuenta. «José» y «Jose» son nombres distintos.
@@ -86,6 +106,9 @@ La persona que ya entró puede cerrar la sesión. A partir de ese momento hace f
 - Quien pueda leer las cuentas guardadas no puede reconstruir la contraseña ni encontrarla escrita tal cual.
 - Un aviso de entrada fallida no dice si el nombre existe.
 - El alta no se completa si falta uno de los tres datos: nombre, contraseña o día de nacimiento.
+- Reservar el espacio de secretos o la carpeta no pide datos nuevos. Si uno de los dos almacenes no puede reservarlo, la cuenta permanece y la persona entra. La parte que sí se pudo reservar puede quedar creada.
+- «Ana» y «ana» comparten el mismo espacio y la misma carpeta, porque son la misma cuenta. El identificador del espacio de secretos no muestra el nombre. La carpeta de archivos sí usa el nombre tal como quedó guardado en la cuenta.
+- En el alta no se crea un hueco por proveedor. Ese hueco queda para cuando exista un proveedor, dentro del espacio de esa persona.
 
 ## Requirements *(mandatory)*
 
@@ -104,10 +127,15 @@ La persona que ya entró puede cerrar la sesión. A partir de ese momento hace f
 - **FR-011**: El sistema MUST exigir un día de nacimiento que sea una fecha real y que no sea posterior a hoy. MUST NOT usar ese día como credencial de acceso ni como filtro de edad.
 - **FR-012**: El sistema MUST permitir cerrar la sesión. Tras cerrarla, MUST exigir un nuevo acceso para volver a ver la cuenta.
 - **FR-013**: El sistema MUST NOT ofrecer, en esta entrega, editar la cuenta, cambiar o recuperar la contraseña, borrar la cuenta ni buscar personas.
+- **FR-014**: Tras un alta válida, si el almacén de secretos está disponible, el sistema MUST reservar un solo espacio de secretos para esa cuenta. El identificador MUST ser una forma irrecuperable del nombre canónico (el mismo nombre con el que se entra, sin distinguir mayúsculas). MUST NOT mostrar el nombre en ese identificador. MUST NOT crear en esta entrega un hueco de proveedor. Otra cuenta MUST NOT ver ni usar ese espacio.
+- **FR-015**: Tras un alta válida, si el almacén de archivos está disponible, el sistema MUST reservar una sola carpeta para esa cuenta, con el nombre de usuario tal como quedó guardado. Otra cuenta MUST NOT ver ni usar esa carpeta.
+- **FR-016**: Si el espacio de secretos o la carpeta no se pueden reservar, el sistema MUST crear la cuenta igual y MUST dejar entrar a la persona. MUST NOT presentar el alta como fallida por ese motivo.
 
 ### Key Entities *(include if feature involves data)*
 
 - **Cuenta**: La identidad de una persona en la aplicación. Tiene un nombre de usuario único, una contraseña guardada de forma irrecuperable y el día de nacimiento. No tiene rol. Cada persona tiene una sola cuenta en esta entrega, y las actividades futuras de esa persona pertenecerán a esa cuenta.
+- **Espacio de secretos**: Lugar privado de la cuenta para secretos futuros. Se identifica con una forma irrecuperable del nombre. En el alta no contiene proveedores. Más adelante, cada proveedor ocupa un hueco dentro de ese espacio.
+- **Carpeta de archivos**: Lugar privado de la cuenta para archivos futuros. Hay una por cuenta y lleva el nombre de usuario guardado. En el alta puede estar vacía.
 
 ## Success Criteria *(mandatory)*
 
@@ -120,6 +148,8 @@ La persona que ya entró puede cerrar la sesión. A partir de ese momento hace f
 - **SC-005**: Al menos el 95 % de las personas que traen datos válidos completan el alta en el primer intento.
 - **SC-006**: El 100 % de los accesos con nombre desconocido o contraseña incorrecta muestran el mismo aviso y no abren una cuenta.
 - **SC-007**: Una persona dentro de su cuenta no puede ver datos de otra cuenta en ninguno de los recorridos de esta entrega. Tras cerrar la sesión, hace falta identificarse de nuevo para ver la propia.
+- **SC-008**: Con los dos almacenes disponibles, el 100 % de las altas válidas dejan un espacio de secretos y una carpeta de archivos para esa cuenta, sin un hueco de proveedor.
+- **SC-009**: Si un almacén no puede reservar su parte, el 100 % de las altas con datos válidos terminan igual, la persona entra y el alta no se muestra como fallida.
 
 ## Assumptions
 
@@ -130,6 +160,7 @@ La persona que ya entró puede cerrar la sesión. A partir de ese momento hace f
 - Hay un solo campo de contraseña en el alta. No se pide repetirla.
 - Después de un alta válida, la persona queda dentro. La sesión dura hasta que cierra la sesión o termina la visita. No hay opción de «recordarme».
 - El texto visible de la invitación es «¿Aún no tienes cuenta? Créala.».
-- Esta entrega no incluye correo, recuperación de contraseña, edición, borrado, roles, administración ni las demás capacidades de la aplicación (modelos, conversaciones, claves o métricas).
+- Esta entrega no incluye correo, recuperación de contraseña, edición, borrado, roles, administración ni guardar modelos, conversaciones, claves de proveedor o métricas. Sí reserva, con prioridad baja, el espacio de secretos y la carpeta de archivos vacíos.
+- El identificador del espacio de secretos sale del nombre canónico, así que «Ana» y «ana» no generan dos espacios. La carpeta usa el nombre tal como se guardó en la primera alta. No se pide un proveedor para reservar el espacio.
 - No hay directorio de cuentas. Cada persona solo reconoce la suya.
 - La unicidad del nombre la garantiza el propio registro de cuentas, de modo que dos altas simultáneas no pueden guardar las dos.
