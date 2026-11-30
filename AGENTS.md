@@ -61,7 +61,7 @@ Dependencias y ejecución solo con el gestor de cada lado. No usar pip, poetry, 
 | Backend | `backend/` | `uv add`, `uv sync --group dev`, `uv run …` |
 | Frontend | `frontend/` | `pnpm add`, `pnpm install`, scripts de `package.json` |
 
-Levantar la app: `make up`, `make up front` o `make up back`. Node `>=22`.
+Levantar la app: `make up`, `make up front` o `make up back`. Parar el stack: `make down`. Node `>=22`.
 
 La skill de FastAPI (`.agents/skills/fastapi`) es un symlink al paquete dentro de `backend/.venv`. Después de clonar: `uv sync` en `backend/` y, desde la raíz, `uvx library-skills --check` (`--yes` si hay que reparar el enlace). No copiar esa skill fuera del venv.
 
