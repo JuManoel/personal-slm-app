@@ -1,8 +1,10 @@
 # AGENTS.md
 
-Guía de arquitectura y verificación. Fuente: página **Arquitecture** de `docs/drawio/schema.drawio`, alineada con `docs/mermaid/backend-slice.md` y `docs/mermaid/frontend-slice.md`.
+Guía de arquitectura, stack y verificación. Desarrolla el principio I y la sección de stack de `.specify/memory/constitution.md`. Es vinculante: la constitución no repite este detalle.
 
-El código nuevo sigue el layout de abajo. Cada caja del slice es una carpeta. Dentro, cada servicio es su propio módulo. No se dejan las capas como archivos sueltos en la raíz de la feature.
+Fuente del dibujo: página **Arquitecture** de `docs/drawio/schema.drawio`, alineada con `docs/mermaid/backend-slice.md` y `docs/mermaid/frontend-slice.md`.
+
+El código nuevo sigue el layout de abajo. Cada caja del slice es una carpeta. Dentro, cada servicio es su propio módulo. No se acumulan los servicios de una capa en un solo archivo ni se dejan las capas como archivos sueltos en la raíz de la feature. Una capa que la feature no usa no se crea vacía.
 
 ## Arquitectura
 
@@ -26,6 +28,7 @@ backend/app/users/
 ```
 
 - `schemas` solo entran por `routes`. `dtos` solo por `services`. `models` solo por `interface`.
+- Los mappers traducen entre capas y no contienen reglas de negocio. Cuando el directorio existe, también parte un módulo por servicio.
 - `services` no importa FastAPI ni el `provider`. Depende del puerto.
 - `DI` en `backend/app/di.py` construye el `provider` y lo inyecta en `routes`.
 - Tipos compartidos entre features van en `backend/app/shared/` (ya existe `shared/domain/page.py`).
@@ -45,8 +48,10 @@ frontend/src/app/users/
 ```
 
 - `pages` y `components` no llaman al `provider` ni al cliente HTTP. Pasan por `hooks`.
-- El catálogo de direcciones vive en `frontend/src/http/endpoints.ts`, fuera de la feature. Es un objeto: la primera clave es la feature, debajo se anida hasta la función que devuelve la URL. No ejecuta la petición.
-- `httpClient` compartido en `frontend/src/http/httpClient.ts`. El catálogo y el `httpClient` solo los usa el `provider`.
+- El catálogo de direcciones vive en `frontend/src/http/endpoints.ts`, fuera de la feature. Es un solo objeto TypeScript. La clave de primer nivel es la feature. Debajo se anida por recurso o acción, sin tope de profundidad, hasta la hoja.
+- La hoja es una función que devuelve la URL. Los parámetros de ruta van primero y los de query después. Si uno de los dos no existe, ese argumento no se declara. Esos parámetros son tipos explícitos de TypeScript. No se usa `any`.
+- El catálogo devuelve la URL y no ejecuta la petición. Eso queda en `httpClient`. El `provider` no construye la URL por su cuenta.
+- `httpClient` compartido en `frontend/src/http/httpClient.ts`. El catálogo y el `httpClient` solo los usa el `provider`. La caja `endpoints` del diagrama conserva esa dependencia y no vuelve a la carpeta de la feature.
 - `services`, `interface`, `models` y `mappers` no importan React ni el cliente HTTP.
 - Estado global con Zustand, leído y escrito desde `hooks` (`frontend/src/store/`).
 - `DI` en `frontend/src/di/` cablea el `provider` hacia los `hooks`.

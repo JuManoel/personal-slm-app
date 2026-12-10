@@ -1,21 +1,17 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.0 → 1.2.0
+- Version change: 1.2.0 → 1.2.1
 - Modified principles:
   - I. Arquitectura por features e inversión de dependencias
-    (directorio por caja del slice, módulo por servicio, catálogo de
-    endpoints fuera de la feature)
+    (el layout, las capas y el catálogo HTTP quedan en AGENTS.md;
+    aquí quedan el sentido de las dependencias y la referencia)
 - Added principles: ninguno
 - Added sections: ninguna
 - Removed sections: ninguna
-- Follow-up TODOs:
-  - AGENTS.md sigue describiendo las capas como archivos de la feature y
-    dice que cada feature declara sus endpoints.
-  - La página Arquitecture y docs/mermaid/frontend-slice.md dibujan
-    endpoints dentro del slice. La dependencia se mantiene; el directorio
-    pasa a frontend/src/http/endpoints.ts.
-  - El código de users no se mueve en esta enmienda: backend plano y
-    frontend/src/app/users/endpoints.ts siguen como están.
+- Modified sections:
+  - Stack tecnológico: el detalle queda en AGENTS.md
+  - Governance: AGENTS.md es la fuente vinculante de layout y stack
+- Follow-up TODOs: ninguno
 -->
 
 # SLM Constitution
@@ -24,49 +20,23 @@ Sync Impact Report
 
 ### I. Arquitectura por features e inversión de dependencias
 
-La fuente de verdad de las dependencias es la página **Arquitecture** de
-`docs/drawio/schema.drawio`, alineada con `docs/mermaid/backend-slice.md` y
-`docs/mermaid/frontend-slice.md`. Cada feature vive en su carpeta y sigue
-ese slice. El directorio en disco lo fija esta constitución.
+Las dependencias apuntan al puerto (`interface`). El layout de directorios, las
+capas y el catálogo HTTP están en `AGENTS.md`. Esa guía desarrolla este
+principio y es vinculante. Se lee cuando el cambio toca carpetas, dependencias
+entre capas o el catálogo HTTP. MUST NOT copiarse en esta constitución.
 
-- Las dependencias apuntan al puerto (`interface`). `routes` y `pages` MUST NOT
-  importar el `provider`.
+- `routes` y `pages` MUST NOT importar el `provider`.
 - El composition root vive fuera de la feature. `backend/app/di.py` y
   `frontend/src/di/` construyen el `provider` e inyectan el puerto hacia adentro.
-- Backend: `routes → services → interface ← provider`. `schemas` solo entran por
-  `routes`. `dtos` solo por `services`. `models` solo por `interface`.
-  `services` MUST NOT importar FastAPI ni el `provider`.
-- Frontend: `pages → components → hooks → services → interface ← provider`.
-  `pages` y `components` MUST NOT llamar al `provider` ni al cliente HTTP.
-- Cada caja del slice es un directorio bajo la feature, en backend y en
-  frontend. MUST NOT dejarse las capas como archivos hermanos en la raíz de
-  la feature.
-- Dentro de ese directorio, cada servicio es su propio módulo. MUST NOT
-  acumularse los servicios de una capa en un solo archivo.
-- Una capa que la feature no usa MUST NOT crearse vacía. Capas y mappers se
-  crean cuando hay una frontera real. Una pantalla sin esa frontera MUST NOT
-  recibir puertos ni adaptadores vacíos.
-- Los mappers traducen entre capas y MUST NOT contener reglas de negocio.
-  Cuando el directorio existe, también parte un módulo por servicio.
-- `httpClient` vive en `frontend/src/http/httpClient.ts`. El catálogo de
-  endpoints vive en `frontend/src/http/endpoints.ts`. Ninguno vive bajo
-  `frontend/src/app/{feature}/`. Solo el `provider` los importa.
-- La caja `endpoints` del diagrama conserva esa dependencia. Cambia el
-  directorio: MUST NOT volver a la carpeta de la feature.
-- El catálogo es un solo objeto TypeScript. La clave de primer nivel es la
-  feature. Debajo se anida por recurso o acción, sin tope de profundidad,
-  hasta la hoja. La hoja es una función que devuelve la URL. Los parámetros
-  de ruta van primero y los de query después. Si uno de los dos no existe,
-  ese argumento MUST NOT declararse.
-- Esos parámetros MUST ser tipos explícitos de TypeScript. MUST NOT usarse
-  `any`. El `provider` MUST NOT construir la URL por su cuenta.
-- El catálogo devuelve la URL. MUST NOT ejecutar la petición. Eso queda en
-  `httpClient`.
+- `services` MUST NOT importar FastAPI ni el `provider`.
+- `pages` y `components` MUST NOT llamar al `provider` ni al cliente HTTP.
+- La fuente del dibujo es la página **Arquitecture** de
+  `docs/drawio/schema.drawio`, alineada con `docs/mermaid/backend-slice.md` y
+  `docs/mermaid/frontend-slice.md`.
 
-Rationale: el diagrama fija el sentido de las dependencias. El directorio por
-caja y el módulo por servicio evitan el cajón único de archivos cuando la
-feature gana servicios. Las URLs se navegan por feature desde un catálogo
-compartido. No pertenecen al código de una sola feature.
+Rationale: el principio fija el sentido de las dependencias. El layout se
+consulta en la guía de trabajo, en lugar de repetirse en cada lectura de esta
+constitución.
 
 ### II. Tipos explícitos
 
@@ -164,16 +134,10 @@ dejan ese contrato visible desde el puerto hasta el adaptador.
 
 ## Stack tecnológico
 
-- Backend: Python `>= 3.13` y FastAPI. Dependencias y ejecución solo con `uv`
-  en `backend/`.
-- Frontend: React 19 y Vite, SPA en `frontend/`. Node `>= 22`. Dependencias y
-  ejecución solo con `pnpm`.
-- `frontend/src/app/` MUST NOT tratarse como App Router. MUST NOT usarse
-  server components ni `next/*`.
-- MUST NOT usarse pip, poetry, npm ni yarn.
-- La infraestructura local vive en `compose.yaml`: MongoDB, Vault y Blob
-  Storage. La aplicación MUST hablar con esos servicios a través de sus
-  credenciales de scope.
+Versiones, gestores de paquetes, runtime y el carácter de SPA están en
+`AGENTS.md` (Backend, Frontend y Herramientas). Esa guía es vinculante. Se lee
+cuando el cambio toca dependencias, versiones o la forma de ejecutar cada lado.
+MUST NOT duplicarse en esta constitución.
 
 ## Compuertas de calidad
 
@@ -190,9 +154,14 @@ dejan ese contrato visible desde el puerto hasta el adaptador.
 ## Governance
 
 Esta constitución prevalece sobre prácticas locales que la contradigan. El
-layout de trabajo está en `AGENTS.md` y MUST permanecer alineado con esta
-constitución y con la página **Arquitecture**.
+layout de trabajo y el stack están en `AGENTS.md` y MUST permanecer alineados
+con esta constitución y con la página **Arquitecture**.
 
+- Quien enmiende solo directorios, catálogo HTTP o stack actualiza `AGENTS.md`.
+  Esta constitución cambia cuando cambia un principio.
+- Un plan, una tarea o una implementación que toque layout o stack MUST leer
+  `AGENTS.md` y cumplir esa guía. MUST NOT tratar el silencio de esta
+  constitución como permiso para inventar otra estructura o otro stack.
 - Una enmienda MUST actualizar `.specify/memory/constitution.md`, incrementar
   la versión y registrar la fecha de enmienda. El informe de impacto es
   material de revisión y MUST retirarse antes de hacer commit de la enmienda.
@@ -207,4 +176,4 @@ constitución y con la página **Arquitecture**.
 - Complejidad extra MUST justificarse contra estos principios. Si no cabe en
   el slice, no entra.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-30
+**Version**: 1.2.1 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-12-10
